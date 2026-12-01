@@ -41,6 +41,11 @@
   var hero=d.querySelector(".hero");
   if(hero){
     var media=hero.querySelector(".hero__media"), vid=media&&media.querySelector("video,img"), cont=hero.querySelector(".hero__grid");
+    /* hero content, Pruneyard timing: the H1 blurs in word by word from 0.2s (CSS),
+       then the eyebrow, subtitle and button rise in one after another from 0.5s */
+    var hh=hero.querySelector("h1.split"); if(hh) requestAnimationFrame(function(){ hh.classList.add("in"); });
+    var bits=[].slice.call(hero.querySelectorAll(".hero__head .eyebrow, .hero__sub, .hero__side>.rv"));
+    if(bits.length) gsap.from(bits,{y:24,autoAlpha:0,duration:1.1,stagger:.1,delay:.5,ease:"power3.out",clearProps:"transform"});
     if(media&&vid){
       gsap.from(vid,{scale:1.2,duration:2.4,ease:"power3.out"});
       gsap.set(media,{clipPath:"inset(0% 0% 0% 0% round 0px)"});

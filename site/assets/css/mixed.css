@@ -259,7 +259,10 @@ html.lenis,html.lenis body{height:auto}
 .split .w{overflow:visible}
 .split .w>span{transform:translateY(14px);opacity:0;filter:blur(14px);transition:opacity 1.2s var(--p3),filter 1.2s var(--p3),transform 1.2s var(--p3);transition-delay:calc(var(--i) * 55ms + 60ms)}
 .split.in .w>span{transform:none;opacity:1;filter:blur(0)}
-.hero .split .w>span{transition-delay:calc(var(--i) * 55ms + 250ms)}
+.hero .split .w>span{transition-delay:calc(var(--i) * 55ms + 200ms)}
+/* hero content is sequenced by motion.js (GSAP), so the CSS fade-up stands down there */
+.js-motion .hero .rv{opacity:1;transform:none;transition:none}
+.js-motion .hero .eyebrow::before{transition-delay:.9s}
 
 /* soft rise */
 .rv{transform:translateY(30px);transition:opacity 1s var(--p3),transform 1s var(--p3);transition-delay:calc(var(--d,0) * 100ms)}
