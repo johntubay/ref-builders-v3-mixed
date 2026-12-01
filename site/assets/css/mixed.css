@@ -1,0 +1,246 @@
+/* REF Builders | mixed.css  (Version 3: light sections mixed with dark ones, loaded after site.css)
+   Base pages are warm ivory and stone. The header, the homepage hero, the
+   textured feature sections (.grid-bg), the dark panels, the form band and
+   the footer are dark. Dark areas get the v2 palette by re-scoping the CSS
+   variables, so every shared component picks it up on its own. */
+
+/* light palette: warmer ivory, deeper ink, hairline rules */
+:root{
+  --ink:#151715; --char:#3a3f3b; --muted:#6f7670;
+  --paper:#f7f4ee; --stone:#efe9df; --sand:#e4ddd0;
+  --line:rgba(21,23,21,.11);
+}
+body{background:var(--paper)}
+
+/* dark areas: the v2 palette, scoped */
+.hdr,.mnav,.grid-bg,.fband__panel,.ftr{
+  --ink:#f2f0eb; --char:#c9ccc7; --muted:#959c96;
+  --paper:#0f1110; --stone:#161917; --sand:#202421;
+  --forest:#1a1e1c; --sage-l:#232925; --sage-d:#aebcaa; --sage:#7f907b;
+  --line:rgba(255,255,255,.1); --line-light:rgba(255,255,255,.12);
+}
+.grid-bg{color:var(--char)}
+.grid-bg :is(h2,h3,h4){color:var(--ink)}
+.grid-bg .lede{color:rgba(242,240,235,.74)}
+.grid-bg .link-ar{color:#fff}
+.grid-bg .scard{background:#1b1f1d;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+.grid-bg .scard p{color:var(--char)}
+.grid-bg .vcard{box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+.grid-bg .img,.grid-bg .scard__img{box-shadow:var(--img-sh-dark)}
+
+/* buttons */
+.btn--light{--bg:#f2f0eb;--fg:#111312;--orb:#111312}
+.btn--light:hover{--bg:#fff;--fg:#111312}
+
+/* header: dark glass on every page, white logo */
+.hdr.is-inner .hdr__bar,.hdr.is-solid .hdr__bar,body.menu-open .hdr__bar{background:rgba(15,17,16,.86);border-color:rgba(255,255,255,.08);box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.hdr .l-dark{display:none!important}
+.hdr .l-light{display:block!important}
+.hdr.is-inner .nav>ul>li:hover>.nav__a,.hdr.is-inner .nav__a[aria-current="page"]{background:rgba(255,255,255,.1)}
+.hdr.is-inner .burger,.hdr.is-solid .burger,body.menu-open .burger{background:rgba(255,255,255,.12)}
+.hdr:not(.is-solid):not(.is-inner) .hdr__cta .btn{--bg:#f2f0eb;--fg:#111312;--orb:#111312}
+.dd{background:rgba(22,25,23,.97);box-shadow:0 34px 70px -30px rgba(0,0,0,.9)}
+.dd .dd__all{background:var(--sage-l)}
+.mnav{background:var(--paper);color:var(--char)}
+
+/* inner page hero: a dark band under the dark header, then the light page */
+.phero{background:radial-gradient(1100px 460px at 85% 0%,rgba(217,22,29,.06),transparent 60%),var(--paper)}
+
+/* elegant eyebrows: tracked small caps after a red hairline, no pill, no running border */
+.eyebrow,.sec--stone .eyebrow,.sec--dark .eyebrow,.hero .eyebrow,.fband .eyebrow,.inset .eyebrow{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;gap:14px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before{width:34px;height:1.5px;border-radius:0!important;animation:none;background:linear-gradient(90deg,#dc1d24,#b3121a)}
+.eyebrow::after{display:none}
+.hero__head .eyebrow,.head-row .eyebrow{justify-content:inherit}
+.ihero__kicker{gap:14px;letter-spacing:.24em;font-size:12px}
+.ihero__kicker::before{width:34px;height:1.5px;border-radius:0!important;box-shadow:none;background:linear-gradient(90deg,#dc1d24,#b3121a)}
+
+/* light-section cards: white on ivory, softer shadow, hairline edge */
+.scard{background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -46px rgba(21,23,21,.35)}
+.sx{box-shadow:0 40px 80px -50px rgba(21,23,21,.4);border:1px solid var(--line)}
+.form-card{border:1px solid var(--line)}
+.acc__i{border-color:var(--line)}
+
+/* dark panels inside light pages */
+.sec--dark{background:#0d0f0e}
+.mappanel{background:#0d0f0e}
+.inset{background:#0d0f0e}
+.fband__panel{background:#121413;border:1px solid rgba(255,255,255,.06);box-shadow:0 40px 90px -50px rgba(0,0,0,.55)}
+.fband .fld input,.fband .fld select,.fband .fld textarea{color:var(--ink)}
+.fband .fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.4'/%3E%3C/svg%3E")}
+.fband .fld select option{color:#111312}
+.fband .fld input::placeholder,.fband .fld textarea::placeholder{color:rgba(255,255,255,.3)}
+
+/* hero glow */
+.hero__media::after{background:linear-gradient(180deg,rgba(10,11,11,.6) 0%,rgba(10,11,11,.15) 32%,rgba(10,11,11,.3) 55%,rgba(10,11,11,.9) 100%)}
+
+/* footer: dark, white logo */
+.ftr{background:#0a0b0b;color:var(--muted)}
+.ftr :is(h2,h3,h4){color:var(--ink)}
+.ftr__social a{background:rgba(255,255,255,.07);color:var(--ink)}
+.ftr__social a:hover{background:var(--ink);color:#111312}
+
+/* type: Anton headings (all caps), Jost paragraphs */
+/* ---------------------------------------------------------------
+   Version 2/3: near-square edges. Every corner is a small 5px radius
+   (was 0; softened on Nov 26 feedback).
+   Map pins stay round (they're cartographic markers); the legend
+   dots match them.
+   --------------------------------------------------------------- */
+:root{--r-lg:5px;--r-md:5px;--r-sm:5px;--round:5}
+*,*::before,*::after{border-radius:5px!important}
+.lg-area{border-radius:3px!important}
+.amap__legend i.lg-home,.amap__legend i.lg-city{border-radius:50%!important}
+/* reveals that hard-code a rounded clip */
+@keyframes ih-frame{from{clip-path:inset(12% 8% 12% 8% round 5px);opacity:0}to{clip-path:inset(0 round 5px);opacity:1}}
+.xcard{clip-path:inset(12% 8% 12% 8% round 5px)}
+.xcard.in{clip-path:inset(-90px round 5px)}
+/* map labels and freeway shields */
+.am-lb rect{rx:5px;ry:5px}
+.am-shield{rx:3px;ry:3px}
+
+/* ---------------------------------------------------------------
+   Version 2/3 type: headings in Anton (all caps), paragraphs in
+   Jost (refined geometric sans). Anton has a single 400 weight, so weights are
+   pinned to 400 to stop the browser faking bold.
+   --------------------------------------------------------------- */
+:root{--head:"Anton",Impact,"Arial Narrow",sans-serif;--body:"Jost",system-ui,sans-serif}
+:is(h1,h2,h3,h4,h5,h6){text-transform:uppercase;font-weight:400!important;letter-spacing:.01em!important;line-height:1.06}
+:is(h3,h4,h5,h6){letter-spacing:.02em!important}
+body{font-weight:400;letter-spacing:.005em}
+html{font-synthesis-weight:none}
+p{line-height:1.7}
+/* caps in a heavy face run ~35% wider: scale every heading context down */
+h1{font-size:clamp(34px,4.6vw,72px);line-height:1.02}
+h2{font-size:clamp(26px,3vw,46px);line-height:1.06}
+h3{font-size:clamp(17px,1.35vw,21px);line-height:1.2}
+h4{font-size:16px}
+.phero h1{font-size:clamp(34px,4.4vw,70px)}
+.ihero h1{font-size:clamp(28px,3.5vw,52px);line-height:1.04}
+.why h3{font-size:clamp(18px,1.5vw,22px)}
+.card h3,.scope h3{font-size:18px}
+.stack__i h3{font-size:clamp(20px,1.8vw,26px)}
+.county h3{font-size:16px}
+.pcard__b h3{font-size:clamp(20px,1.9vw,28px)}
+.faq-group>h2{font-size:clamp(21px,1.9vw,27px)}
+.prose h2{font-size:clamp(22px,2.1vw,30px)}
+.person h3{font-size:22px}
+.bcard h3{font-size:clamp(18px,1.6vw,23px)}
+.fcard__head h3{font-size:clamp(17px,1.4vw,20px)}
+.cta-strip h2{font-size:clamp(22px,2.2vw,32px)}
+.legal h2{font-size:clamp(18px,1.6vw,23px)}
+@media (max-width:640px){
+  .vcard h3,.scard h3{font-size:18px}
+  .mapcard h3{font-size:19px}
+  .mapcard--list h3{font-size:16px}
+  .mapcard .county h3{font-size:13px}
+}
+/* ch-based line lengths, widened for wide caps */
+.phero h1{max-width:21ch}
+.ihero h1{max-width:18ch}
+.head-row h2{max-width:22ch}
+.fband h2{max-width:17ch}
+.cta-strip h2{max-width:28ch}
+.inset h2{max-width:20ch}
+.xcard__t{font-size:clamp(16px,1.3vw,19px)}
+.sx__h{font-size:clamp(21px,1.9vw,28px)}
+.acc__q{font-size:clamp(16px,1.2vw,19px);font-weight:400;letter-spacing:.03em;line-height:1.35;text-transform:uppercase}
+/* bigger headings (Nov 26 feedback): ~25-30% up from the first caps pass */
+h1{font-size:clamp(40px,6vw,96px)}
+h2{font-size:clamp(30px,3.9vw,60px)}
+h3{font-size:clamp(19px,1.6vw,25px)}
+h4{font-size:18px}
+.phero h1{font-size:clamp(40px,5.6vw,90px)}
+.ihero h1{font-size:clamp(32px,4.2vw,64px)}
+.why h3{font-size:clamp(20px,1.8vw,27px)}
+.card h3,.scope h3{font-size:21px}
+.stack__i h3{font-size:clamp(23px,2.2vw,32px)}
+.county h3{font-size:18px}
+.pcard__b h3{font-size:clamp(23px,2.3vw,34px)}
+.faq-group>h2{font-size:clamp(24px,2.3vw,33px)}
+.prose h2{font-size:clamp(25px,2.6vw,38px)}
+.person h3{font-size:26px}
+.bcard h3{font-size:clamp(20px,1.9vw,28px)}
+.fcard__head h3{font-size:clamp(19px,1.7vw,24px)}
+.cta-strip h2{font-size:clamp(25px,2.7vw,40px)}
+.legal h2{font-size:clamp(20px,1.9vw,27px)}
+.sx__h{font-size:clamp(24px,2.3vw,34px)}
+.xcard__t{font-size:clamp(17px,1.4vw,20px)}
+.acc__q{font-size:clamp(16px,1.25vw,19px)}
+@media (max-width:640px){
+  .vcard h3,.scard h3{font-size:20px}
+  .mapcard h3{font-size:21px}
+  .mapcard--list h3{font-size:17px}
+  .mapcard .county h3{font-size:14px}
+}
+/* longest single word (RECONSTRUCTION) must fit these columns */
+.ihero h1{font-size:clamp(32px,3.75vw,54px)}
+.faq__side h2{font-size:clamp(28px,3.4vw,51px)}
+
+/* ---------------------------------------------------------------
+   Version 2/3: wider sections, less padding (Nov 26 feedback)
+   content width 1360 -> 1600px, side gutters 56 -> 36px max,
+   section top/bottom padding 160 -> 112px max
+   --------------------------------------------------------------- */
+:root{--wrap:1600px;--gutter:clamp(16px,2.6vw,36px);--sec:clamp(64px,7vw,112px)}
+.inner main .sec--dark{margin:0 clamp(8px,1vw,14px)}
+.fband{padding:clamp(16px,2vw,28px) clamp(8px,1vw,14px)}
+.fband__panel{max-width:1680px;padding:clamp(44px,5vw,80px) 0}
+.ab__media .house--ab{right:-4%}
+@media (max-width:640px){h3{font-size:18px}.scope h3,.card h3{font-size:17px}}
+
+/* ---------------------------------------------------------------
+   Version 2/3: homepage hero, everything centered, sitting low (Nov 26 feedback)
+   --------------------------------------------------------------- */
+.hero__in{align-content:end;padding-bottom:clamp(56px,9vh,104px)}
+.hero__grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(20px,3vh,32px)}
+.hero__head{display:flex;flex-direction:column;align-items:center}
+.hero h1{max-width:18ch;margin-inline:auto}
+.hero__side{max-width:620px;justify-self:center;display:flex;flex-direction:column;align-items:center}
+.hero__sub{margin-bottom:24px}
+.hero__media::after{background:radial-gradient(ellipse 75% 55% at 50% 78%,rgba(10,11,11,.55),transparent 75%),linear-gradient(180deg,rgba(10,11,11,.6) 0%,rgba(10,11,11,.35) 40%,rgba(10,11,11,.45) 70%,rgba(10,11,11,.85) 100%)}
+
+/* homepage hero: "to finish." as a thick outline (Nov 26 feedback) */
+.hero h1 .ol .w>span{background:none!important;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:max(1.5px,.035em) #dc1d24;paint-order:stroke fill;padding:0 .02em}
+
+/* red heading accents use the red button's gradient (Nov 26 feedback) */
+h1 em,h2 em,.hero h1 em,.ihero h1 em,.sec--dark h2 em,.fband h2 em,.inset h2 em{--grad:linear-gradient(180deg,#dc1d24,#b3121a)}
+
+/* ---------------------------------------------------------------
+   Version 2/3: stone section background (Dec 1 feedback). Replaces the
+   64px grid, which repeated what earlier Apex sites use. Built from the
+   logo instead: an oversized double roofline (the house outline around
+   "REF"), fine concrete-like grain, a soft light from the top left and
+   a faint red glow at the bottom right. No repeating lines.
+   --------------------------------------------------------------- */
+.grid-bg{
+  background-color:var(--stone);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 560' preserveAspectRatio='xMaxYMin meet'%3E%3Cg fill='none' stroke-linejoin='miter'%3E%3Cpolyline points='40,560 520,110 1000,560' stroke='rgba(255,255,255,.08)' stroke-width='3'/%3E%3Cpolyline points='110,560 520,176 930,560' stroke='rgba(255,255,255,.05)' stroke-width='2'/%3E%3Cpolyline points='792,315 880,397' stroke='rgba(220,29,36,.5)' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 70% at 0% 0%,rgba(255,255,255,.045),transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 100%,rgba(217,22,29,.07),transparent 70%);
+  background-size:min(820px,62%) auto,180px 180px,100% 100%,100% 100%;
+  background-position:right -2% top 24px,0 0,0 0,0 0;
+  background-repeat:no-repeat,repeat,no-repeat,no-repeat;
+}
+@media (max-width:640px){.grid-bg{background-size:110% auto,160px 160px,100% 100%,100% 100%;background-position:right -30% top 12px,0 0,0 0,0 0}}
+
+/* homepage About: the Roberto/Paula cards are removed and the button is a CTA pair (Dec 1) */
+.ab__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:8px}
+.ab__cta .link-ar{margin:0;align-self:center}
+
+/* ---------------------------------------------------------------
+   Footer: full-width Google Business Profile map strip and a red
+   credit bar (Dec 1 feedback). The small "Our Office" map column is
+   gone, so the link grid is four columns on desktop.
+   --------------------------------------------------------------- */
+@media (min-width:1241px){.ftr__g{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.ftr__mapband{margin-top:clamp(40px,5vw,64px);height:clamp(260px,24vw,340px);background:#1a1e1c;border-top:1px solid var(--line)}
+.ftr__mapband,.ftr__mapband iframe{border-radius:0!important}
+.ftr__mapband iframe{display:block;width:100%;height:100%;border:0}
+.ftr__base{background:linear-gradient(180deg,#9e1118,#7d0c12);color:rgba(255,255,255,.82)}
+.ftr__base .ftr__bot{margin-top:0;border-top:0;padding:18px var(--gutter);align-items:center}
+.ftr__base a,.ftr__base button{color:#fff}
+.ftr__base a:hover,.ftr__base button:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.ftr__mapband{height:300px}.ftr__base .ftr__bot{flex-direction:column;align-items:flex-start;gap:10px}}
+.ftr__base .ftr__bot ul{gap:8px 22px;margin:0;align-items:center}.ftr__base .ftr__bot li{line-height:1.5}
