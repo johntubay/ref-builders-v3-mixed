@@ -50,7 +50,7 @@ body{background:var(--paper)}
 .eyebrow,.sec--stone .eyebrow,.sec--dark .eyebrow,.hero .eyebrow,.fband .eyebrow,.inset .eyebrow{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;gap:14px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
 .eyebrow::before{width:34px;height:1.5px;border-radius:0!important;animation:none;background:linear-gradient(90deg,#dc1d24,#b3121a)}
 .eyebrow::after{display:none}
-.hero__head .eyebrow,.head-row .eyebrow{justify-content:inherit}
+.head-row .eyebrow{justify-content:inherit}
 .ihero__kicker{gap:14px;letter-spacing:.24em;font-size:12px}
 .ihero__kicker::before{width:34px;height:1.5px;border-radius:0!important;box-shadow:none;background:linear-gradient(90deg,#dc1d24,#b3121a)}
 
@@ -314,3 +314,23 @@ main>.sec:not(.grid-bg):not(.sec--dark)+.sec:not(.grid-bg):not(.sec--dark)::befo
 
 /* decorative outlines (the About house) never cause sideways scroll; clip keeps sticky cards working */
 main>section{overflow-x:clip}
+
+/* ---------------------------------------------------------------
+   Version 3: homepage hero composed like Pruneyard (Dec 1 feedback)
+   Content on the left, vertically centred, over a left-to-right shade:
+   a glass pill label with an icon, the H1, the subtitle, then the button.
+   Replaces the v2 centred-and-low layout above.
+   --------------------------------------------------------------- */
+.hero__media::after{background:linear-gradient(90deg,rgba(10,11,11,.78) 0%,rgba(10,11,11,.5) 45%,rgba(10,11,11,.12) 85%),linear-gradient(0deg,rgba(10,11,11,.55),transparent 40%)}
+.hero__in{max-width:var(--wrap);padding:70px var(--gutter) 0;align-content:center}
+.hero__grid{grid-template-columns:minmax(0,1fr);justify-items:start;text-align:left;gap:0}
+.hero__head{display:flex;flex-direction:column;align-items:flex-start}
+.hero h1{max-width:17ch;margin:0}
+.hero__side{max-width:52ch;justify-self:start;align-items:flex-start;display:block}
+.hero__sub{color:#fff;font-size:clamp(17px,1.3vw,19px);margin:26px 0 32px}
+/* glass pill label with a small house icon */
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:10px 16px!important;background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:none}
+.hero .eyebrow::before,.js-motion .hero .eyebrow::before{width:16px;height:16px;flex:none;transform:none;transition:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:640px){.hero__in{padding-top:90px}.hero .eyebrow{font-size:13px}}
