@@ -66,6 +66,13 @@ Don't hand-edit the generated `site/*.html` files, because the next build overwr
 - Homepage rhythm: dark hero, light About, dark Why, light Services, dark How we work, light Service areas (dark map panel), dark Projects panel, light FAQ, dark form band and footer.
 - Elegance: eyebrows are tracked small caps after a 34px red hairline (no pill, no running border, no pulse); the inner-hero kicker matches. Light-section cards are white with a hairline edge and a softer shadow.
 
+**Motion and luxury pass (v3, Dec 1):** Anthony asked for more elegant and luxurious, with the animations of the Pruneyard Cabinets light build (Duda preview 8233d51d; source in the sibling `pruneyard-light` folder).
+- `assets/js/motion.js` (v3 only, after `site.js`) loads with GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13 from CDNs (`_motion()` in `build.py`). It adds Lenis smooth scroll (paused while the mobile menu is open), the hero video zooming in on load then shrinking into a framed panel on scroll, the inner-hero photo uncovering from the bottom, stacking `.stack__i` cards stepping back, and footer links rising in.
+- CSS reveals in `mixed.css`, driven by the `in` class from `site.js`: headings blur in word by word, `.rv` soft rise, eyebrow red rules draw in, and `.wipe` photos uncover from the bottom while settling from a 1.25 zoom.
+- Pruneyard's tilt-in cards were left out (tilted cards are banned). Without the CDN scripts or with reduced motion, the site falls back to the CSS reveals.
+- Luxury touches: paper grain on light pages, more section padding (80-144px), light 300 ledes, warmer whites in dark areas, tracked small-caps nav and buttons, a fine inner keyline on photos, longer softer shadows, and hairlines between consecutive light sections.
+- `main>section{overflow-x:clip}` stops the About house outline causing a 9px sideways scroll at 768px.
+
 The v2 notes below are kept for reference; their rules now sit in `mixed.css`.
 
 **Version 2, dark:** the same components as v1 with `dark.css` layered on top. Palette: paper `#0f1110`, stone `#161917`, sand `#202421`, ink `#f2f0eb`, body text `#c9ccc7`, `.sec--dark` panels `#0a0b0b`, brand red `#d9161d` unchanged. White buttons (`.btn--light`), white logo in header and footer (`ref-logo-white.png`), dark glass header, and a dark-cartography version of the homepage service-area map. Any new component added in v1 needs a matching rule in `dark.css`.

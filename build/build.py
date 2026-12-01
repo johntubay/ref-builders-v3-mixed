@@ -12,6 +12,12 @@ MIXED = THEME == "mixed"  # Version 3: light sections mixed with dark ones
 ANTON = DARK or MIXED
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "site")
+# Version 3: the Pruneyard motion set (GSAP + ScrollTrigger + Lenis, then motion.js)
+def _motion():
+    return ('\n<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>'
+            '\n<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>'
+            '\n<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>'
+            '\n<script src="assets/js/motion.js?v='+ver("assets/js/motion.js")+'" defer></script>')
 # Google Business Profile, supplied by the client on Dec 1, 2026
 GBP = "https://maps.google.com/?cid=8041913552765024381"
 GBP_EMBED = "https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!3m2!1m1!4s8041913552765024381"
@@ -237,7 +243,7 @@ def footer(with_band=True, band_h2=None, band_sub=None):
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v={ver("assets/js/site.js")}" defer></script>
+<script src="assets/js/site.js?v={ver("assets/js/site.js")}" defer></script>{_motion() if MIXED else ""}
 </body>
 </html>'''
 
