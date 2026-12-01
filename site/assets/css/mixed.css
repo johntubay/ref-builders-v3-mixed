@@ -324,3 +324,16 @@ main>section{overflow-x:clip}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 11 12 4l9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:640px){.hero .eyebrow{font-size:13px}}
+
+/* ---------------------------------------------------------------
+   Version 3: roofline shape divider (Dec 1 feedback)
+   Where a dark textured section (.grid-bg) meets the ivory page, the
+   ivory rises into it as a shallow gable, echoing the logo's house
+   outline: a faint double roofline above the edge with a short red
+   segment, like the red stroke in the logo. Full-bleed sections lose
+   the forced 5px corner so the edge runs clean to the screen sides.
+   --------------------------------------------------------------- */
+main>section.grid-bg,main>section.hero{border-radius:0!important}
+.grid-bg::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(34px,5vw,84px);z-index:1;pointer-events:none;border-radius:0!important;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 84' preserveAspectRatio='none'%3E%3Cpolyline points='0,62 720,4 1440,62' fill='none' stroke='rgba(255,255,255,.14)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3Cpolyline points='836,13.3 968,24' fill='none' stroke='%23dc1d24' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 84V80L720 20L1440 80V84Z' fill='%23f7f4ee'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.grid-bg>.wrap{position:relative;z-index:2}
