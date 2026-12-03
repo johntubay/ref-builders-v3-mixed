@@ -371,3 +371,8 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .ftr__lead{margin:0;max-width:62ch;font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--char)}
 .ftr__cta{display:flex;flex-wrap:wrap;gap:12px}
 @media (min-width:1241px){.ftr__g{grid-template-columns:1.4fr 1fr 1.2fr 1fr 1fr}}
+
+/* homepage Services heading centred (Dec 3 feedback) */
+.head-row--c{display:flex;justify-content:center;text-align:center}
+.head-row--c h2{margin-inline:auto}
+.head-row--c h2[data-split]::after{margin-inline:auto;transform-origin:center;background:linear-gradient(90deg,rgba(255,107,111,0) 0%,#d9161d 50%,rgba(255,107,111,0) 100%)}

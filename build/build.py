@@ -493,7 +493,7 @@ def page_home():
 </div></section>
 
 <section class="sec" aria-labelledby="svc-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Services")}<h2 id="svc-h" data-split>Find your service. <em>From the foundation up.</em></h2></div></div>
+  <div class="head-row head-row--c"><div>{eyebrow("Services")}<h2 id="svc-h" data-split>Find your service. <em>From the foundation up.</em></h2></div></div>
   {svc_explorer()}
   <div class="sx__more rv">{btn("View All Services","services.html")}</div>
 </div></section>
