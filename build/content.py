@@ -173,7 +173,7 @@ SERVICES = [
         ("Can you connect the ADU to my existing utilities?","Utility connections are designed as part of the plans. We build the connections shown on the approved design."),
         ("Where do you build ADUs?","Across Santa Clara County, San Mateo County, Alameda County and San Francisco, including Palo Alto, Redwood City, Saratoga and Los Gatos.")]),
 
- dict(slug="commercial-construction-tenant-improvements", name="Commercial Construction & Tenant Improvements", short="New commercial construction and tenant improvements for business spaces.",
+ dict(slug="commercial-construction-tenant-improvements", name="Commercial Construction & Tenant Improvements", why_name="Commercial & Tenant Improvements", short="New commercial construction and tenant improvements for business spaces.",
   img="drone-top", img2="int-great-room", title="Commercial Construction & TI | REF Builders",
   desc="Commercial construction and tenant improvements, including new builds, by REF Builders, a general contractor in Campbell.",
   h1="Commercial Construction & Tenant Improvements",

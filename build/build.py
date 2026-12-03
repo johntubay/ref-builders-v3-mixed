@@ -657,7 +657,7 @@ def page_service(sv):
 </div></section>
 {strip(f'Plan your {sv["name"].lower()} project with Roberto and Paula.', sv["img"])}
 <section class="sec sec--dark" aria-labelledby="wy-h"><div class="wrap g2">
-  <div>{eyebrow("Why REF Builders")}<h2 id="wy-h" data-split>Why Clients Choose Us for {E(sv["name"])}</h2><ul class="checks rv">{"".join(f"<li>{E(w)}</li>" for w in sv["why"])}</ul></div>
+  <div>{eyebrow("Why REF Builders")}<h2 id="wy-h" data-split>Why Clients Choose Us for {E(sv.get("why_name", sv["name"]))}</h2><ul class="checks rv">{"".join(f"<li>{E(w)}</li>" for w in sv["why"])}</ul></div>
   <div><div class="county rv" style="border-top:1px solid var(--line-light)"><h2 style="font-size:22px;margin:0 0 14px">Coverage</h2><p style="font-size:15px">We provide {E(sv["name"].lower())} across Santa Clara County, San Mateo County, Alameda County and San Francisco.</p><div class="chips">{cities}</div><div style="margin-top:22px">{link("View All Service Areas","service-areas.html")}</div></div></div>
 </div></section>
 <section class="sec" aria-labelledby="pp-h"><div class="wrap">

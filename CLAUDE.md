@@ -139,7 +139,7 @@ Shared components (in `site.css`, defined once for both versions):
 5. **Commercial and fire pages** use residential photos for now.
 6. **License.** The logo shows LIC #977818, but Podio has no license field, so the license isn't shown anywhere else until Mary confirms it.
 7. **Google Business Profile.** Supplied by the client on Dec 1 (cid 8041913552765024381) and used in v2's footer map and "Visit the office" link.
-8. **Content route.** Gelmarc audits all copy; this is the developer draft.
+8. **Content route.** Gelmarc audits all copy; this is the developer draft. Per John (Dec 4), developer content/SEO work stays minimal: only mechanical checks were done (meta titles max 54, meta descriptions max 129 with "REF Builders", H1 max 54, H2/H3 max 69, unified CTA labels, sitemap.xml and robots.txt). Left for Gelmarc: SOP v3 word counts, the 15 related keywords per page, final copy and voice, and "View Portfolio" vs "View All Projects" in the hero.
 9. **Branding check.** REF is pre-branded per Mary (Nov 9), so the build goes straight to the developer.
 
 ## Next steps (Aryan's workflow)
