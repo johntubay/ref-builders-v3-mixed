@@ -25,7 +25,7 @@ COUNTIES = [
 SERVICES = [
  dict(slug="full-home-remodeling", name="Full Home Remodeling", short="Whole-home renovations with rough work and finishes coordinated by one team.",
   img="int-open-plan-2", img2="int-stair", title="Full Home Remodeling in the Bay Area | REF Builders",
-  desc="Whole-home remodeling from rough work to finishes, coordinated by Roberto and Paula. Serving Santa Clara and San Mateo counties.",
+  desc="Whole-home remodeling by REF Builders, from rough work to finishes, led by Roberto and Paula in Santa Clara County.",
   h1="Full Home Remodeling, From Rough Work to Finish",
   sub="One team carries your remodel from demolition and framing through the finishes that make the house feel new.",
   overview=["A full remodel touches nearly every trade in the house. Walls open, systems are reworked, and dozens of finish decisions need to be ready at the right moment. When those pieces are managed by different people, small gaps turn into delays and surprises.",
@@ -50,7 +50,7 @@ SERVICES = [
 
  dict(slug="new-home-construction", name="New Home Construction", short="Ground-up homes built from foundation and framing to final finish.",
   img="drone-front", img2="ext-angle", title="New Home Construction in the Bay Area | REF Builders",
-  desc="Custom new home construction from foundation and framing to turnkey finishes. REF Builders, a general contractor based in Campbell, CA.",
+  desc="Custom new home construction by REF Builders, from foundation and framing to turnkey finishes. Based in Campbell, CA.",
   h1="New Home Construction, Built From the Ground Up",
   sub="From excavation and foundation to framing and finishes, we build new homes with the detail you expect from day one.",
   overview=["Building a new home is a long chain of decisions and inspections. The foundation has to match the engineering, the framing has to be right for every finish that follows, and the selections have to arrive on time.",
@@ -75,7 +75,7 @@ SERVICES = [
 
  dict(slug="kitchen-remodeling", name="Kitchen Remodeling", short="Kitchen renovations planned around your layout, systems and finishes.",
   img="int-kitchen-island", img2="int-kitchen", title="Kitchen Remodeling in the Bay Area | REF Builders",
-  desc="Kitchen remodeling with layout planning, rough plumbing and electrical, cabinetry and finishes. Serving the South Bay and Peninsula.",
+  desc="Kitchen remodeling by REF Builders: layout planning, rough plumbing and electrical, cabinetry and finishes in the South Bay.",
   h1="Kitchen Remodeling With Every Detail Coordinated",
   sub="A kitchen depends on decisions made early. We plan the layout, the rough work and the finishes so the result feels effortless.",
   overview=["The kitchen layout is needed long before the cabinets arrive. Plumbing and electrical locations are set during rough work, so the plan has to be settled early for the finished kitchen to work the way you want.",
@@ -100,7 +100,7 @@ SERVICES = [
 
  dict(slug="bathroom-remodeling", name="Bathroom Remodeling", short="Bathroom renovations with plumbing coordination and refined finishes.",
   img="int-powder", img2="int-bath-vanity", title="Bathroom Remodeling in the Bay Area | REF Builders",
-  desc="Bathroom remodeling with plumbing coordination, tile, vanities and lighting. REF Builders serves Santa Clara and San Mateo counties.",
+  desc="Bathroom remodeling by REF Builders: plumbing coordination, tile, vanities and lighting in Santa Clara and San Mateo counties.",
   h1="Bathroom Remodeling, Finished With Precision",
   sub="Tile, valves, vanities and lighting all have to line up. We coordinate the details so your bathroom is built right the first time.",
   overview=["Bathrooms pack a lot of decisions into a small room. The shower valve, drain and vanity plumbing are set during rough plumbing, long before tile goes up, so the fixtures need to be chosen early.",
@@ -150,7 +150,7 @@ SERVICES = [
 
  dict(slug="accessory-dwelling-unit-construction", name="Accessory Dwelling Unit Construction", short="ADUs built as complete, livable homes on your property.",
   img="ext-yard", img2="int-wetbar", title="ADU Construction in the Bay Area | REF Builders",
-  desc="ADU construction from foundation to finishes, coordinated with your design team. Serving the South Bay and Peninsula.",
+  desc="ADU construction by REF Builders, from foundation to finishes, coordinated with your design team across the South Bay.",
   h1="Accessory Dwelling Unit Construction",
   sub="A complete small home on your property, built with the same care for structure and finishes as a full-size house.",
   overview=["An accessory dwelling unit is a full home in a compact footprint. It needs its own foundation, framing, systems and finishes, and every square foot has to work hard.",
@@ -175,7 +175,7 @@ SERVICES = [
 
  dict(slug="commercial-construction-tenant-improvements", name="Commercial Construction & Tenant Improvements", short="New commercial construction and tenant improvements for business spaces.",
   img="drone-top", img2="int-great-room", title="Commercial Construction & TI | REF Builders",
-  desc="Commercial construction and tenant improvements, including new builds, by a general contractor and subcontractor in Campbell.",
+  desc="Commercial construction and tenant improvements, including new builds, by REF Builders, a general contractor in Campbell.",
   h1="Commercial Construction & Tenant Improvements",
   sub="New commercial construction and tenant improvements, coordinated with your design team and built to the approved plans.",
   overview=["Commercial projects bring their own pace and requirements. Tenant improvements often happen around business schedules, landlords and inspections, while new commercial construction calls for close coordination with architects and engineers.",
@@ -200,7 +200,7 @@ SERVICES = [
 
  dict(slug="fire-restoration-reconstruction", name="Fire Restoration & Reconstruction", short="Rebuilding homes and buildings after fire damage, from structure to finish.",
   img="int-suite", img2="int-bedroom-2", title="Fire Restoration & Reconstruction | REF Builders",
-  desc="Rebuilding after fire damage, from structural repair to finishes. Serving the South Bay, Peninsula, East Bay and San Francisco.",
+  desc="REF Builders rebuilds after fire damage, from structural repair to finishes, across the South Bay, Peninsula and East Bay.",
   h1="Fire Restoration & Reconstruction",
   sub="After a fire, you need a builder who explains each step clearly and rebuilds with care, from structure to the final finish.",
   overview=["Rebuilding after a fire is stressful. Damaged areas have to be assessed, plans may need to be prepared, and the reconstruction has to restore both the structure and the finishes that made the space yours.",
@@ -252,7 +252,7 @@ WHY = [
 PROJECTS = [
  dict(slug="custom-two-story-new-home", name="Custom Two-Story New Home", type="New Home Construction", city="Bay Area, California",
   img="ext-front-2", title="Custom Two-Story New Home | REF Builders",
-  desc="A new two-story home with a gabled stucco exterior, dark-framed windows, a landscaped front yard and a private backyard patio.",
+  desc="A two-story new home by REF Builders with a gabled stucco exterior, dark-framed windows and a private backyard patio.",
   h1="Custom Two-Story New Home",
   intro="A new two-story home with a steep gabled roofline, smooth stucco, dark-framed windows and landscaped yards front and back.",
   scope=[("Foundation and framing","Ground-up structure for a two-story home with multiple gables."),("Exterior envelope","Stucco, dark trim, windows, carriage-style garage door and exterior lighting."),("Landscape-ready site","Front walkway, driveway and backyard patio areas completed with the home."),("Interior finishes","Open-plan living, custom kitchen, bathrooms and bedrooms finished through completion.")],
@@ -262,7 +262,7 @@ PROJECTS = [
   related=["new-home-construction","home-additions","full-home-remodeling"]),
  dict(slug="modern-kitchen-interior-finishes", name="Modern Kitchen & Interior Finishes", type="Kitchen & Interior Finishes", city="Bay Area, California",
   img="int-kitchen", title="Modern Kitchen & Interior Finishes | REF Builders",
-  desc="An open-plan kitchen with a waterfall island, warm wood cabinetry, skylights and finished interiors, coordinated through to completion.",
+  desc="An open-plan kitchen by REF Builders with a waterfall island, warm wood cabinetry, skylights and finished interiors.",
   h1="Modern Kitchen & Interior Finishes",
   intro="An open-plan kitchen and living space with a waterfall island, warm wood cabinetry, skylights and light floors throughout.",
   scope=[("Kitchen layout and cabinetry","High-gloss and wood-grain cabinetry with lit display niches and a waterfall island."),("Lighting","Skylights, recessed lighting and statement pendants over the island and dining area."),("Bathrooms","Marble-look tile, backlit mirrors and black fixtures in the powder room and baths."),("Stair and living areas","A curved staircase, vaulted bedrooms and consistent flooring and trim.")],
@@ -293,7 +293,7 @@ CITIES = [
         ("Do you remodel kitchens and bathrooms in Palo Alto?","Yes, either as standalone projects or as part of a full remodel or addition."),
         ("What should I send to start a Palo Alto project?","Your address or neighborhood, the type of project, any plans you have and your ideal timing.")]),
  dict(slug="stanford", name="Stanford", county="Santa Clara County", img="ext-rear-1", title="Stanford Home Remodeling & Building | REF Builders",
-  desc="Remodeling, additions, ADUs and new home construction for Stanford-area homeowners, with plans-to-finish coordination by REF Builders.",
+  desc="Remodeling, additions, ADUs and new homes for Stanford-area homeowners, with plans-to-finish coordination by REF Builders.",
   h1="Home Remodeling & Construction in Stanford",
   sub="Remodels, additions and new construction for homeowners in the Stanford area, coordinated from approved plans to final finish.",
   intro=["Homeowners in the Stanford area often need a builder who can work carefully within a well-defined process, where plans, reviews and approvals come first and construction follows.",
@@ -369,7 +369,7 @@ CITIES = [
 # ---------------------------------------------------------------- BLOG
 POSTS = [
  dict(slug="remodel-selections-before-rough-plumbing", title_tag="Remodel Selections to Make Before Rough Plumbing",
-  desc="Which fixtures and layouts to finalize before rough plumbing in a kitchen or bathroom remodel, and why the timing matters.",
+  desc="REF Builders explains which fixtures and layouts to finalize before rough plumbing in a kitchen or bath remodel, and why.",
   h1="The Remodel Selections to Make Before Rough Plumbing", img="int-kitchen-sink", tag="Remodeling", read="6 min read",
   excerpt="Some finish decisions have to be made long before the finishes go in. Here is what to finalize before rough plumbing, and why.",
   intro="In a kitchen or bathroom remodel, some of the most important finish decisions have to be made before the walls are even closed. Rough plumbing sets the location and type of valves, drains and supply lines, so the fixtures that connect to them need to be chosen early. Getting these selections done on time keeps the project moving and avoids costly rework.",
@@ -389,7 +389,7 @@ POSTS = [
         ("How do I get a list of selection deadlines?","We provide deadlines tied to each phase once your project schedule is set.")],
   service="kitchen-remodeling", service2="bathroom-remodeling"),
  dict(slug="working-with-architect-engineer-and-builder", title_tag="Architect, Engineer & Builder: Who Does What",
-  desc="How architects, engineers and your general contractor work together on a new home, addition or ADU, from design to construction.",
+  desc="REF Builders explains how architects, engineers and your general contractor work together on a new home, addition or ADU.",
   h1="How Your Architect, Engineer and Builder Work Together", img="drone-rear", tag="Planning", read="7 min read",
   excerpt="New homes, additions and ADUs start with plans. Here is how the design team and your general contractor fit together, step by step.",
   intro="Most new homes, additions and ADUs need plans before construction can begin. Many homeowners are surprised to learn they do not need to have those plans before calling a builder. Bringing your general contractor in early can make the design process smoother and the construction more predictable.",

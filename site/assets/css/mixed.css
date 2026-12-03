@@ -6,7 +6,7 @@
 
 /* light palette: white (Dec 2 huddle: white instead of cream), deeper ink, hairline rules */
 :root{
-  --ink:#151715; --char:#3a3f3b; --muted:#6f7670;
+  --ink:#151715; --char:#3a3f3b; --muted:#5c635d; /* 4.5:1+ on white, stone and sand (Section B) */
   --paper:#ffffff; --stone:#f4f5f4; --sand:#e8e9e7;
   --line:rgba(21,23,21,.11);
 }
@@ -402,3 +402,22 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .ftr .ftr__g h3{position:relative;font-family:var(--head);font-weight:400;font-synthesis-weight:none;font-size:clamp(20px,1.6vw,24px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
 .ftr .ftr__g h3::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:linear-gradient(90deg,#dc1d24,#b3121a)}
 @media (max-width:640px){.ftr .ftr__g h3{font-size:19px;margin-bottom:16px;padding-bottom:12px}}
+
+/* form errors as text (Section B, Dec 4): message under each field, plus a summary alert */
+.fld__err{display:block;margin-top:6px;font-size:13.5px;line-height:1.4;font-weight:500;color:#b3121a}
+.fld__err::before{content:"! ";font-weight:700}
+.form>.fld__err{margin-top:-8px}
+.form__sum{margin:0;padding:12px 16px;border:1px solid #b3121a;background:rgba(217,22,29,.06);color:#8f0e14;font-size:14.5px;font-weight:500}
+.form--dark .fld__err,.fband .fld__err{color:#ffb3b0}
+.form--dark .form__sum,.fband .form__sum{border-color:#ff8a8d;background:rgba(255,107,111,.12);color:#ffd2d0}
+
+/* hero video pause button (Section B, Dec 4): bottom right, 44px touch target */
+.hero{position:relative}
+.hero__pause{position:absolute;right:clamp(16px,2.5vw,36px);bottom:clamp(16px,2.5vw,36px);z-index:5;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.4);background:rgba(10,11,11,.45);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .25s}
+.hero__pause:hover{background:rgba(10,11,11,.7)}
+.hero__pause:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero__pause svg{width:16px;height:16px}
+.hero__pause .i-play,.hero__pause.is-paused .i-pause{display:none}
+.hero__pause.is-paused .i-play{display:block}
+/* footer credit and legal links read as links without relying on colour (WCAG 1.4.1, Section B) */
+.ftr__base a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

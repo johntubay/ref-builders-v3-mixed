@@ -122,17 +122,17 @@ MEGA_COLS=[
 def mega_services():
     cols="".join(f'<div class="mega__col"><p class="mega__h">{E(h)}</p>'+"".join(f'<a href="{sl}.html">{E(SVC[sl]["name"])}</a>' for sl in sls)+'</div>' for h,sls in MEGA_COLS)
     feat=f'<a class="mega__feat" href="services.html"><span class="mega__img">{img("int-kitchen-island", sizes="300px")}</span><span class="mega__cap"><b>From foundation to finish.</b><small>Residential and commercial construction across the Bay Area.</small></span></a>'
-    return f'<div class="dd dd--mega">{feat}<div class="mega__cols">{cols}</div><a class="btn mega__all" href="services.html">View All Services<span class="ar">{I["up"]}</span></a></div>'
+    return f'<div class="dd dd--mega" id="dd-services">{feat}<div class="mega__cols">{cols}</div><a class="btn mega__all" href="services.html">View All Services<span class="ar">{I["up"]}</span></a></div>'
 
 def header(active, inner=False):
     lis=[]
     for i,(name,href,sub) in enumerate(NAV):
         cur = ' aria-current="page"' if active==name else ""
         if name=="Services" and MIXED:
-            lis.append(f'<li class="has-dd has-mega"><a class="nav__a" href="{href}"{cur} aria-haspopup="true" aria-expanded="false">{name}{I["chev"]}</a>{mega_services()}</li>')
+            lis.append(f'<li class="has-dd has-mega"><a class="nav__a" href="{href}"{cur} aria-expanded="false" aria-controls="dd-services">{name}{I["chev"]}</a>{mega_services()}</li>')
         elif sub:
             dd="".join(f'<a href="{h}"{" class=%sdd__all%s" % (chr(34),chr(34)) if n.startswith("All ") or n=="About REF Builders" and False else ""}>{E(n)}</a>' for n,h in sub)
-            lis.append(f'<li class="has-dd"><a class="nav__a" href="{href}"{cur} aria-haspopup="true" aria-expanded="false">{name}{I["chev"]}</a><div class="dd" role="menu">{dd}</div></li>')
+            lis.append(f'<li class="has-dd"><a class="nav__a" href="{href}"{cur} aria-expanded="false" aria-controls="dd-{name.lower().replace(' ','-')}">{name}{I["chev"]}</a><div class="dd" id="dd-{name.lower().replace(' ','-')}">{dd}</div></li>')
         else:
             lis.append(f'<li><a class="nav__a" href="{href}"{cur}>{name}</a></li>')
     m=[]
@@ -148,12 +148,12 @@ def header(active, inner=False):
     <a class="hdr__logo" href="index.html" aria-label="REF Builders home"><img class="l-light" src="assets/img/ref-logo-white.png" alt="REF Builders" width="588" height="542"><img class="l-dark" src="assets/img/ref-logo.png" alt="REF Builders" width="588" height="542"></a>
     <nav class="nav" aria-label="Main"><ul>{"".join(lis)}</ul></nav>
     <a class="hdr__tel" href="tel:{BIZ["tel"]}">{I["phone"]}{BIZ["phone"]}</a>
-    <span class="hdr__cta">{btn("Start a Project")}</span>
+    <span class="hdr__cta">{btn("Start Your Project")}</span>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile"><ul>{"".join(m)}</ul>
-  <div class="mnav__foot"><a class="hdr__tel" href="tel:{BIZ["tel"]}">{I["phone"]}{BIZ["phone"]}</a>{btn("Start a Project")}</div>
+  <div class="mnav__foot"><a class="hdr__tel" href="tel:{BIZ["tel"]}">{I["phone"]}{BIZ["phone"]}</a>{btn("Start Your Project")}</div>
 </nav>'''
 
 def head(title, desc, canon):
@@ -437,6 +437,10 @@ def write(fn, s):
         name=DARK_BG[(pick+cnt[0])%len(DARK_BG)]; cnt[0]+=1
         return m.group(1)+f'<div class="dbg" aria-hidden="true">{img(name, alt="", sizes="100vw")}</div>'+house("house--dark")
     s = re.sub(r'(<section class="sec sec--dark"[^>]*>)', darkbg, s)
+    i_h=s.find('<section class="ihero"'); i_m=s.find('<main id="main">')
+    if 0 <= i_h < i_m:
+        s=s[:i_m]+s[i_m+len('<main id="main">'):]
+        s=s[:i_h]+'<main id="main">'+chr(10)+s[i_h:]
     if fn != "index.html": s = s.replace("<body>", '<body class="inner">', 1)
     with open(os.path.join(OUT, fn), "w", encoding="utf-8", newline="\n") as f: f.write(s)
 
@@ -461,7 +465,7 @@ def page_home():
     s+=header("Home", inner=False)
     s+=f'''<main id="main">
 <section class="hero" aria-label="Introduction">
-  <div class="hero__media"><video data-auto autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg?v={ver("assets/img/hero-poster.jpg")}" aria-hidden="true"><source src="assets/video/ref-hero.mp4?v={ver("assets/video/ref-hero.mp4")}" type="video/mp4"></video></div>
+  <div class="hero__media"><video data-auto autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg?v={ver("assets/img/hero-poster.jpg")}" aria-hidden="true"><source src="assets/video/ref-hero.mp4?v={ver("assets/video/ref-hero.mp4")}" type="video/mp4"></video></div><button class="hero__pause" type="button" aria-pressed="false" aria-label="Pause background video"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button>
   <div class="wrap hero__in">
     <div class="hero__grid">
       <div class="hero__head">{eyebrow("General Contractor in Campbell, CA")}<h1 data-split>Built right. <em>From foundation</em> <span class="ol">to finish.</span></h1></div>
@@ -505,7 +509,7 @@ def page_home():
   <div class="mappanel rv">
     {area_map()}
     <div class="mapside">
-      <div class="mapcard"><div class="img">{img("office-stock", alt="", sizes="(max-width:960px) 100vw, 30vw")}</div><span class="pill-badge pill-badge--glass">Office in Campbell</span><h3>Four Bay Area regions</h3><p>Santa Clara County, San Mateo County, Alameda County and San Francisco.</p>{btn("View Service Areas","service-areas.html", light=True)}</div>
+      <div class="mapcard"><div class="img">{img("office-stock", alt="", sizes="(max-width:960px) 100vw, 30vw")}</div><span class="pill-badge pill-badge--glass">Office in Campbell</span><h3>Four Bay Area regions</h3><p>Santa Clara County, San Mateo County, Alameda County and San Francisco.</p>{btn("View All Service Areas","service-areas.html", light=True)}</div>
       <div class="mapcard mapcard--list"><h3>Where is your project?</h3>{county_list()}</div>
     </div>
   </div>
@@ -515,7 +519,7 @@ def page_home():
   <div class="inset">
     <div class="inset__bg">{img("int-kitchen-island", sizes="100vw", para=True)}</div>
     <div class="inset__top">{eyebrow("Featured projects")}<h2 id="proj-h" data-split>Real work. <em>Built to be seen up close.</em></h2></div>
-    <div class="inset__cards">{"".join(f'<a class="glass rv" style="--d:{i}" href="{p["slug"]}.html"><span class="glass__img">{img(p["img"], sizes="140px")}</span><span class="glass__t"><span class="tag">{E(p["type"])}</span><b>{E(p["name"])}</b><span class="glass__go">View Project {I["ar"]}</span></span></a>' for i,p in enumerate(PROJECTS))}<a class="glass glass--all rv" style="--d:2" href="projects.html"><span class="glass__t"><span class="tag">Portfolio</span><b>All projects</b><span class="glass__go">View all {I["ar"]}</span></span></a></div>
+    <div class="inset__cards">{"".join(f'<a class="glass rv" style="--d:{i}" href="{p["slug"]}.html"><span class="glass__img">{img(p["img"], sizes="140px")}</span><span class="glass__t"><span class="tag">{E(p["type"])}</span><b>{E(p["name"])}</b><span class="glass__go">View Project {I["ar"]}</span></span></a>' for i,p in enumerate(PROJECTS))}<a class="glass glass--all rv" style="--d:2" href="projects.html"><span class="glass__t"><span class="tag">Portfolio</span><b>All projects</b><span class="glass__go">View All Projects {I["ar"]}</span></span></a></div>
   </div>
 </div></section>
 
@@ -543,7 +547,7 @@ VALUES=[("Trust","We want every client to look at our name and feel confident th
  ("Attention to detail","The small details are what clients notice, so they are what we watch most closely.")]
 
 def page_about():
-    s=head("About REF Builders | Roberto & Paula, Campbell, CA","REF Builders is led by Roberto Flamenco and Paula: 25+ years of construction experience, careful finishes and honest communication.","about")
+    s=head("About REF Builders | Roberto & Paula, Campbell, CA","REF Builders is led by Roberto Flamenco and Paula: 25+ years of construction, careful finishes and honest communication.","about")
     s+=header("About")
     s+=phero("About REF Builders: Roberto, Paula & Our Team","A residential and commercial general contractor in Campbell, built on honest communication and careful finishes.","int-stair",[("About",None)])
     s+=f'''<main id="main">
@@ -581,7 +585,7 @@ def page_about():
 </div></section>
 
 <section class="sec" aria-labelledby="exp-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Expertise")}<h2 id="exp-h" data-split>Where We Put Our Experience to Work</h2></div><div><p class="lede rv">Eight services across residential and commercial construction.</p><div class="rv" style="margin-top:20px">{link("All services","services.html")}</div></div></div>
+  <div class="head-row"><div>{eyebrow("Expertise")}<h2 id="exp-h" data-split>Where We Put Our Experience to Work</h2></div><div><p class="lede rv">Eight services across residential and commercial construction.</p><div class="rv" style="margin-top:20px">{link("View All Services","services.html")}</div></div></div>
   {svc_cards()}
   <div class="cta-strip rv" style="margin-top:clamp(60px,7vw,100px)"><h2>Want to see if we are the right fit for your project?</h2>{btn("Start Your Project")}</div>
 </div></section>
@@ -606,7 +610,7 @@ SVCS_FAQ=[
 PROJ_FIT=[("Homeowners planning larger projects","Whole-home remodels, new homes and additions where finish quality matters."),("Property owners adding space","ADUs and additions that add living space to an existing property."),("Businesses and building owners","Tenant improvements and new commercial construction."),("Owners rebuilding after a fire","Residential and commercial reconstruction from structure to finish.")]
 
 def page_services():
-    s=head("Construction & Remodeling Services | REF Builders","Remodeling, new homes, additions, ADUs, commercial TI and fire reconstruction across Santa Clara, San Mateo and Alameda counties.","services")
+    s=head("Construction & Remodeling Services | REF Builders","REF Builders services: remodeling, new homes, additions, ADUs, commercial TI and fire reconstruction across the Bay Area.","services")
     s+=header("Services")
     s+=phero("Residential & Commercial Construction Services","Eight services, one standard: honest communication, coordinated phases and careful finishes from rough work to completion.","int-open-plan",[("Services",None)])
     s+=f'''<main id="main">
@@ -640,7 +644,7 @@ def page_service(sv):
     proof_p = PROJECTS[0] if sv["slug"] in ("new-home-construction","home-additions","full-home-remodeling","accessory-dwelling-unit-construction") else PROJECTS[1]
     s+=f'''<main id="main">
 <section class="sec" aria-labelledby="ov-h"><div class="wrap g2">
-  <div>{eyebrow("Service overview")}<h2 id="ov-h" data-split>{E(sv["name"])}, Done Properly</h2>{"".join(f'<p class="rv{" lede" if i==0 else ""}">{E(p)}</p>' for i,p in enumerate(sv["overview"]))}<div class="rv">{link("See all services","services.html")}</div></div>
+  <div>{eyebrow("Service overview")}<h2 id="ov-h" data-split>{E(sv["name"])}, Done Properly</h2>{"".join(f'<p class="rv{" lede" if i==0 else ""}">{E(p)}</p>' for i,p in enumerate(sv["overview"]))}<div class="rv">{link("View All Services","services.html")}</div></div>
   <div class="img ar-45 wipe">{img(sv["img2"], para=True)}</div>
 </div></section>
 <section class="sec sec--stone" aria-labelledby="sc-h"><div class="wrap">
@@ -654,7 +658,7 @@ def page_service(sv):
 {strip(f'Plan your {sv["name"].lower()} project with Roberto and Paula.', sv["img"])}
 <section class="sec sec--dark" aria-labelledby="wy-h"><div class="wrap g2">
   <div>{eyebrow("Why REF Builders")}<h2 id="wy-h" data-split>Why Clients Choose Us for {E(sv["name"])}</h2><ul class="checks rv">{"".join(f"<li>{E(w)}</li>" for w in sv["why"])}</ul></div>
-  <div><div class="county rv" style="border-top:1px solid var(--line-light)"><h2 style="font-size:22px;margin:0 0 14px">Coverage</h2><p style="font-size:15px">We provide {E(sv["name"].lower())} across Santa Clara County, San Mateo County, Alameda County and San Francisco.</p><div class="chips">{cities}</div><div style="margin-top:22px">{link("All service areas","service-areas.html")}</div></div></div>
+  <div><div class="county rv" style="border-top:1px solid var(--line-light)"><h2 style="font-size:22px;margin:0 0 14px">Coverage</h2><p style="font-size:15px">We provide {E(sv["name"].lower())} across Santa Clara County, San Mateo County, Alameda County and San Francisco.</p><div class="chips">{cities}</div><div style="margin-top:22px">{link("View All Service Areas","service-areas.html")}</div></div></div>
 </div></section>
 <section class="sec" aria-labelledby="pp-h"><div class="wrap">
   <div class="head-row"><div>{eyebrow("Project proof")}<h2 id="pp-h" data-split>Recent Work</h2></div><p class="lede rv">See how we carry structure and finishes through on a completed project.</p></div>
@@ -719,7 +723,7 @@ def page_project(p):
   <div class="gallery">{gal}</div>
 </div></section>
 <section class="sec sec--stone" aria-labelledby="mp-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("More projects")}<h2 id="mp-h" data-split>More Projects</h2></div><div class="rv">{link("All projects","projects.html")}</div></div>
+  <div class="head-row"><div>{eyebrow("More projects")}<h2 id="mp-h" data-split>More Projects</h2></div><div class="rv">{link("View All Projects","projects.html")}</div></div>
   <div class="g2" style="gap:24px">{"".join(f'<article class="card rv"><div class="card__img">{img(o["img"])}</div><div class="card__b"><span class="card__n">{E(o["type"])}</span><h3>{E(o["name"])}</h3><p>{E(o["intro"])}</p><a class="link-ar" href="{o["slug"]}.html">View Project{I["ar"]}</a></div></article>' for o in other)}
   <div class="rv"><h3 style="font-size:20px">Related services</h3><div class="related" style="grid-template-columns:1fr">{"".join(f'<a class="rlink" href="{r}.html">{E(SVC[r]["name"])}{I["ar"]}</a>' for r in p["related"])}<a class="rlink" href="service-areas.html">Service Areas{I["ar"]}</a></div></div></div>
 </div></section>
@@ -764,12 +768,12 @@ def page_areas():
 </div></section>
 {strip("Not sure if we cover your area? Send us your project city.", "drone-oblique")}
 <section class="sec sec--stone" aria-labelledby="sa-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Services available")}<h2 id="sa-h" data-split>Services Across Our Coverage Area</h2></div><div class="rv">{link("All services","services.html")}</div></div>
+  <div class="head-row"><div>{eyebrow("Services available")}<h2 id="sa-h" data-split>Services Across Our Coverage Area</h2></div><div class="rv">{link("View All Services","services.html")}</div></div>
   {svc_cards()}
 </div></section>
 <section class="sec" aria-labelledby="rp-h"><div class="wrap g2">
   <div class="img ar-43 wipe">{img("drone-front")}</div>
-  <div>{eyebrow("Regional proof")}<h2 id="rp-h" data-split>Work You Can Look Up Close</h2><p class="lede rv">We introduce prospective clients to current projects, photos and videos from around the Bay Area so you can see our structure and finishes before you decide.</p><div class="rv">{link("View projects","projects.html")}</div></div>
+  <div>{eyebrow("Regional proof")}<h2 id="rp-h" data-split>Work You Can Look Up Close</h2><p class="lede rv">We introduce prospective clients to current projects, photos and videos from around the Bay Area so you can see our structure and finishes before you decide.</p><div class="rv">{link("View All Projects","projects.html")}</div></div>
 </div></section>
 {faq_block(AREAS_FAQ, h2="Service Area Questions", stone=True)}
 </main>'''
@@ -784,10 +788,10 @@ def page_city(c):
     s+=f'''<main id="main">
 <section class="sec" aria-labelledby="li-h"><div class="wrap g2 g2--top">
   <div>{eyebrow(c["county"])}<h2 id="li-h" data-split>Building in {E(c["name"])}</h2></div>
-  <div>{"".join(f'<p class="rv{" lede" if i==0 else ""}">{E(p)}</p>' for i,p in enumerate(c["intro"]))}<div class="rv">{link(f'Back to all service areas','service-areas.html')}</div></div>
+  <div>{"".join(f'<p class="rv{" lede" if i==0 else ""}">{E(p)}</p>' for i,p in enumerate(c["intro"]))}<div class="rv">{link('View All Service Areas','service-areas.html')}</div></div>
 </div></section>
 <section class="sec sec--stone" aria-labelledby="ls-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Services available")}<h2 id="ls-h" data-split>Services in {E(c["name"])}</h2></div><div class="rv">{link("All services","services.html")}</div></div>
+  <div class="head-row"><div>{eyebrow("Services available")}<h2 id="ls-h" data-split>Services in {E(c["name"])}</h2></div><div class="rv">{link("View All Services","services.html")}</div></div>
   {cards}
 </div></section>
 <section class="sec" aria-labelledby="ap-h"><div class="wrap g2">
@@ -796,7 +800,7 @@ def page_city(c):
 </div></section>
 {strip(f'Planning a project in {c["name"]}? Talk with Roberto and Paula.', c["img"])}
 <section class="sec sec--dark" aria-labelledby="lp-h"><div class="wrap g2">
-  <div>{eyebrow("Local coverage")}<h2 id="lp-h" data-split>Close to {E(c["name"])}</h2><p class="lede rv">{E(c["name"])} is part of our {E(c["county"])} coverage, served from our office at {BIZ["addr1"]} in Campbell. We do not have an office in {E(c["name"])}; we travel to each project.</p><div class="rv" style="margin-top:28px">{link("See our projects","projects.html")}</div></div>
+  <div>{eyebrow("Local coverage")}<h2 id="lp-h" data-split>Close to {E(c["name"])}</h2><p class="lede rv">{E(c["name"])} is part of our {E(c["county"])} coverage, served from our office at {BIZ["addr1"]} in Campbell. We do not have an office in {E(c["name"])}; we travel to each project.</p><div class="rv" style="margin-top:28px">{link("View All Projects","projects.html")}</div></div>
   {county_map()}
 </div></section>
 {faq_block(c["faqs"], h2=f'{c["name"]} Project Questions', eyebrow_t="Local FAQs", stone=True)}
@@ -827,10 +831,10 @@ def page_contact():
 <section class="sec" aria-labelledby="ci-h"><div class="wrap g2 g2--top">
   <div>{eyebrow("Contact information")}<h2 id="ci-h" data-split>Talk With Roberto and Paula</h2><p class="lede rv">Call, email or send the form. We are glad to answer questions before you commit to anything.</p>
     <div class="contact-cards rv">
-      <a class="ccard" href="tel:{BIZ["tel"]}"><span class="ic">{I["phone"]}</span><span><h3>Business phone</h3><b>{BIZ["phone"]}</b></span></a>
-      <a class="ccard" href="tel:{BIZ["owner_tel"]}"><span class="ic">{I["phone"]}</span><span><h3>Owner contact</h3><b>{BIZ["owner_phone"]}</b></span></a>
-      <a class="ccard" href="mailto:{BIZ["email"]}"><span class="ic">{I["mail"]}</span><span><h3>Email</h3><b>{BIZ["email"]}</b></span></a>
-      <div class="ccard"><span class="ic">{I["pin"]}</span><span><h3>Office</h3><b>{BIZ["addr1"]}, {BIZ["addr2"]}</b></span></div>
+      <a class="ccard" href="tel:{BIZ["tel"]}"><span class="ic">{I["phone"]}</span><div><h3>Business phone</h3><b>{BIZ["phone"]}</b></div></a>
+      <a class="ccard" href="tel:{BIZ["owner_tel"]}"><span class="ic">{I["phone"]}</span><div><h3>Owner contact</h3><b>{BIZ["owner_phone"]}</b></div></a>
+      <a class="ccard" href="mailto:{BIZ["email"]}"><span class="ic">{I["mail"]}</span><div><h3>Email</h3><b>{BIZ["email"]}</b></div></a>
+      <div class="ccard"><span class="ic">{I["pin"]}</span><div><h3>Office</h3><b>{BIZ["addr1"]}, {BIZ["addr2"]}</b></div></div>
     </div>
   </div>
   <div>{eyebrow("What to send")}<h2 data-split style="font-size:clamp(28px,2.8vw,40px)">What Helps Us Respond</h2><ul class="checks rv">{"".join(f"<li><span><b style='color:var(--ink)'>{E(t)}.</b> {E(d)}</span></li>" for t,d in whatsend)}</ul></div>
@@ -844,7 +848,7 @@ def page_contact():
   <div class="scope">{"".join(f'<div class="rv" style="--d:{i}"><span class="ic">{i+1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(nxt))}</div>
 </div></section>
 <section class="sec sec--dark" aria-labelledby="ca2-h"><div class="wrap areas">
-  <div>{eyebrow("Service areas")}<h2 id="ca2-h" data-split>Where We Work</h2>{county_list()}<div class="rv" style="margin-top:28px">{link("All service areas","service-areas.html")}</div></div>
+  <div>{eyebrow("Service areas")}<h2 id="ca2-h" data-split>Where We Work</h2>{county_list()}<div class="rv" style="margin-top:28px">{link("View All Service Areas","service-areas.html")}</div></div>
   {county_map()}
 </div></section>
 {faq_block(CONTACT_FAQ, h2="Questions Before You Reach Out", stone=True)}
@@ -898,7 +902,7 @@ def page_faqs():
     write("faqs.html", s)
 
 def page_blog():
-    s=head("Blogs | REF Builders","Planning guides from REF Builders for Bay Area homeowners: remodel selections, design teams, and building new homes, additions and ADUs.","blog")
+    s=head("Blogs | REF Builders","Planning guides from REF Builders for Bay Area homeowners: remodel selections, design teams, new homes, additions and ADUs.","blog")
     s+=header("About")
     s+=phero("Blogs","Practical planning guides for homeowners getting ready to remodel, add on or build.","int-kitchen-sink",[("About","about.html"),("Blogs",None)], cta=False)
     cards="".join(f'''<article class="bcard rv" style="--d:{i}"><a class="img wipe" href="{p["slug"]}.html" tabindex="-1" aria-hidden="true">{img(p["img"])}</a><div><span class="tag">{E(p["tag"])} · {E(p["read"])}</span><h3 style="margin-top:10px"><a href="{p["slug"]}.html">{E(p["h1"])}</a></h3><p class="muted" style="margin:10px 0 16px">{E(p["excerpt"])}</p>{link("Read More", p["slug"]+".html")}</div></article>''' for i,p in enumerate(POSTS))
@@ -980,9 +984,25 @@ def legal_page(kind):
     s+=footer(True,"Questions? Contact REF Builders")
     write(fn, s)
 
+SITE_URL="https://www.refbuilders.com/"   # same base as the canonical links; confirm the launch domain
+def write_seo_files():
+    """robots.txt and sitemap.xml for every generated page (Section B, Dec 4)."""
+    import datetime
+    pages=sorted(f for f in os.listdir(OUT) if f.endswith(".html"))
+    today=datetime.date.today().isoformat()
+    def loc(f): return SITE_URL if f=="index.html" else SITE_URL+f[:-5]
+    def pri(f): return "1.0" if f=="index.html" else ("0.3" if f in ("privacy-policy.html","terms-and-conditions.html") else "0.8")
+    NL=chr(10)
+    urls="".join(f"  <url><loc>{loc(f)}</loc><lastmod>{today}</lastmod><priority>{pri(f)}</priority></url>"+NL for f in ["index.html"]+[x for x in pages if x!="index.html"])
+    with open(os.path.join(OUT,"sitemap.xml"),"w",encoding="utf-8",newline=NL) as fh:
+        fh.write('<?xml version="1.0" encoding="UTF-8"?>'+NL+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+NL+urls+'</urlset>'+NL)
+    with open(os.path.join(OUT,"robots.txt"),"w",encoding="utf-8",newline=NL) as fh:
+        fh.write("User-agent: *"+NL+"Allow: /"+NL+NL+"Sitemap: "+SITE_URL+"sitemap.xml"+NL)
+
 if __name__=="__main__":
     page_home(); page_about(); page_services(); [page_service(x) for x in SERVICES]
     page_projects(); [page_project(x) for x in PROJECTS]; page_areas(); [page_city(x) for x in CITIES]
     page_contact(); page_faqs(); page_blog(); [page_post(x) for x in POSTS]
     legal_page("privacy"); legal_page("terms")
+    write_seo_files()
     print("built", len([f for f in os.listdir(OUT) if f.endswith(".html")]), "pages")

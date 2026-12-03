@@ -23,7 +23,7 @@
       var links=[].slice.call(li.querySelectorAll(".dd a")), i=links.indexOf(d.activeElement);
       if(e.key==="ArrowDown"){e.preventDefault();(links[i+1]||links[0]).focus();}
       if(e.key==="ArrowUp"){e.preventDefault();(links[i-1]||a).focus();}
-      if(e.key==="Escape"){li.classList.remove("is-open");a.focus();}
+      if(e.key==="Escape"){li.classList.remove("is-open");a.setAttribute("aria-expanded","false");a.focus();}
     });
   });
 
@@ -178,22 +178,57 @@
   d.querySelectorAll("video[data-auto]").forEach(function(v){
     if(reduce){ v.removeAttribute("autoplay"); v.pause(); return; }
     if("IntersectionObserver" in w){
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=v.play(); p&&p.catch(function(){});} else v.pause(); }); },{threshold:.05}).observe(v);
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(v.dataset.userPaused) return; var p=v.play(); p&&p.catch(function(){});} else v.pause(); }); },{threshold:.05}).observe(v);
     }
   });
 
-  /* forms: prototype validation (dry run, no submission) */
+  /* forms: prototype validation (dry run, no submission).
+     Errors are shown as text next to each field, linked with aria-describedby and
+     aria-invalid, and summarised in an alert so screen readers hear them (WCAG 3.3.1, 4.1.3). */
   d.querySelectorAll("form.form").forEach(function(f){
+    var sum=d.createElement("p"); sum.className="form__sum full"; sum.setAttribute("role","alert"); sum.hidden=true;
+    f.insertBefore(sum,f.firstChild);
+    function msg(el){
+      if(el.type==="checkbox") return "Please check this box to continue.";
+      var lab=f.querySelector('label[for="'+el.id+'"]'), name=lab? lab.textContent.replace("*","").trim().toLowerCase() : "this field";
+      if(el.tagName==="SELECT") return "Please choose a "+name+".";
+      if(el.type==="email" && el.value.trim()) return "Please enter a valid email address, like name@example.com.";
+      if(el.type==="tel" && el.value.trim()) return "Please enter a valid phone number.";
+      return "Please enter your "+name+".";
+    }
+    function bad(el){
+      var v=el.value.trim();
+      if(el.type==="checkbox") return !el.checked;
+      if(!v) return true;
+      if(el.type==="email") return !/^\S+@\S+\.\S+$/.test(v);
+      if(el.type==="tel") return v.replace(/\D/g,"").length<10;
+      return false;
+    }
+    function show(el,isBad){
+      var wrap=el.type==="checkbox"? el.closest(".optin") : el.closest(".fld");
+      if(!el.id) el.id=f.id+"-"+el.name;
+      var eid=el.id+"-err", er=d.getElementById(eid);
+      if(isBad && !er){ er=d.createElement("span"); er.className="fld__err"; er.id=eid; if(el.type==="checkbox"&&wrap){ er.className+=" full"; wrap.after(er); } else (wrap||el.parentNode).appendChild(er); }
+      if(er){ er.textContent=isBad? msg(el) : ""; er.hidden=!isBad; }
+      wrap&&wrap.classList.toggle("err",isBad);
+      if(isBad){ el.setAttribute("aria-invalid","true"); el.setAttribute("aria-describedby",eid); }
+      else { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); }
+    }
+    var req=[].slice.call(f.querySelectorAll("[required]"));
+    req.forEach(function(el){
+      el.addEventListener(el.type==="checkbox"||el.tagName==="SELECT"?"change":"blur",function(){ if(el.getAttribute("aria-invalid")==="true"||el.type!=="checkbox"&&el.value.trim()) show(el,bad(el)); });
+    });
     f.addEventListener("submit",function(e){
       e.preventDefault();
-      var ok=true;
-      f.querySelectorAll("[required]").forEach(function(el){
-        var wrap=el.type==="checkbox"? el.closest(".optin") : el.closest(".fld");
-        var bad= el.type==="checkbox" ? !el.checked : !el.value.trim() || (el.type==="email" && !/^\S+@\S+\.\S+$/.test(el.value));
-        if(wrap) wrap.classList.toggle("err",bad);
-        if(bad) ok=false;
-      });
-      if(!ok){ var first=f.querySelector(".err input,.err select,.err textarea, .optin.err input"); first&&first.focus(); return; }
+      var n=0;
+      req.forEach(function(el){ var b=bad(el); show(el,b); if(b) n++; });
+      if(n){
+        sum.hidden=false;
+        sum.textContent=(n===1? "1 field needs your attention." : n+" fields need your attention.")+" Please review the messages below.";
+        var first=req.filter(function(el){return el.getAttribute("aria-invalid")==="true";})[0]; first&&first.focus();
+        return;
+      }
+      sum.hidden=true; sum.textContent="";
       f.classList.add("sent");
       var okm=f.querySelector(".form__ok"); okm&&okm.focus();
     });
@@ -313,4 +348,23 @@
     w.addEventListener("resize",ireq);
     iframe();
   }
+})();
+
+/* hero video pause / play control (WCAG 2.2.2, Section B Dec 4). The choice is kept for the visit. */
+(function(){
+  var b=document.querySelector(".hero__pause"), v=b&&document.querySelector(".hero__media video");
+  if(!b||!v) return;
+  var KEY="ref-hero-paused";
+  function set(p){
+    b.setAttribute("aria-pressed",p?"true":"false");
+    b.setAttribute("aria-label",p?"Play background video":"Pause background video");
+    b.classList.toggle("is-paused",p);
+    v.dataset.userPaused=p?"1":"";
+    if(p) v.pause(); else { var r=v.play(); r&&r.catch(function(){}); }
+    try{ sessionStorage.setItem(KEY,p?"1":""); }catch(e){}
+  }
+  var start=false; try{ start=sessionStorage.getItem(KEY)==="1"; }catch(e){}
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) start=true;
+  b.addEventListener("click",function(){ set(b.getAttribute("aria-pressed")!=="true"); });
+  set(start);
 })();
