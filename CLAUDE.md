@@ -112,6 +112,18 @@ Shared components (in `site.css`, defined once for both versions):
 - Motion: word-by-word heading reveals (`data-split`), rounded image reveals (`.wipe`), fade-ups (`.rv`) and light parallax (`data-para`). All of it respects reduced motion.
 - Fonts: Outfit for headings and Inter for body, both from Google Fonts. There's no brand font guide, so the headings use a sans serif as the rules require.
 
+**Dec 2 huddle revisions (Anthony, Podio task https://podio.com/tasks/320675690), applied Dec 3:**
+- Compact v2 menu (no uppercase tracking). Services opens a mega menu (`mega_services()` in `build.py`, `.dd--mega` in `mixed.css`): a kitchen feature card, three columns (Remodeling, New construction, Commercial & restoration) and View All Services. The mobile menu is unchanged.
+- Hero: second button "View Portfolio" (`.btn--glass`, to `projects.html`); the "General Contractor in Campbell, CA" label stays, its house icon is now a small red dot.
+- Light sections are pure white (`--paper:#fff`, `--stone:#f4f5f4`); the soft black panels stay.
+- The scrolling services strip (`marquee()`) is no longer rendered on the homepage.
+- Why choose us cards and How we work cards sit in straight rows (no stagger).
+- Homepage services: no counts or "8 services" badge, the two Commercial & Restoration tiles span the row (`.sx__grid--wide`), View All Services sits under the tiles (`.sx__more`).
+- How we work step "Meet at the office" is now "Consultation" (`content.py`).
+- Featured projects panel uses the kitchen photo (`int-kitchen-island`) instead of the rear drone shot.
+- Footer: a top row with a short lead and Start Your Project / Call buttons, plus a Service Areas column (5 columns on desktop). Credit bar unchanged.
+- Open for Aryan: the second hero button and the hero label go beyond "H1, subtitle and one button".
+
 ## Open items before handoff or launch
 1. **Hero video.** Replaced Dec 1 with the client's final header video ("REF BUILDERS WEBSITE HEADER FINAL VER.m4v": 37.8 s, 1280x720, H.264). At the client's request it was used as-is, uncompressed, at **33.4 MB**; the old hero was 1.4 MB. It still has an audio track, which never plays because the hero is muted. To speed up the page, compress it later with ffmpeg (not installed on this machine), e.g. `ffmpeg -i ref-hero.mp4 -an -c:v libx264 -crf 28 -preset slow -movflags +faststart out.mp4`. The poster `hero-poster.jpg` is the video's first frame. Video and poster links carry content-hash `?v=` tags, so browsers fetch new versions.
 2. **Logo.** There's no official file in Podio or Drive; the current one was captured from refbuilders.com. Ask Mary to get the vector file.

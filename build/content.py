@@ -234,7 +234,7 @@ SERVICE_STEPS = [
 # ---------------------------------------------------------------- PROCESS (home + about)
 PROCESS = [
   ("See our work","We start by showing you projects we have open, along with photos and videos, so you can judge our construction and finishes for yourself."),
-  ("Meet at the office","We meet at our Campbell office to talk through your goals and introduce you to architect and engineering partners if you need plans."),
+  ("Consultation","We meet at our Campbell office to talk through your goals and introduce you to architect and engineering partners if you need plans."),
   ("Design and engineering","We stay involved while your plans are designed and engineered, offering practical input where a detail can be built more simply."),
   ("Agreement after approval","Once your plans are approved, we sign the construction agreement based on the real, approved design."),
   ("Phases, dates and selections","Before each phase you know what is happening, how long it should take and which selections are due, from bathroom valves to kitchen layouts."),

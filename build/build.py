@@ -113,11 +113,24 @@ NAV = [
  ("Contact","contact.html",[]),
 ]
 
+# Services mega menu (Dec 2 huddle: "more robust menu", Nuvo ADU as the reference)
+MEGA_COLS=[
+ ("Remodeling",["full-home-remodeling","kitchen-remodeling","bathroom-remodeling"]),
+ ("New construction",["new-home-construction","home-additions","accessory-dwelling-unit-construction"]),
+ ("Commercial & restoration",["commercial-construction-tenant-improvements","fire-restoration-reconstruction"]),
+]
+def mega_services():
+    cols="".join(f'<div class="mega__col"><p class="mega__h">{E(h)}</p>'+"".join(f'<a href="{sl}.html">{E(SVC[sl]["name"])}</a>' for sl in sls)+'</div>' for h,sls in MEGA_COLS)
+    feat=f'<a class="mega__feat" href="services.html"><span class="mega__img">{img("int-kitchen-island", sizes="300px")}</span><span class="mega__cap"><b>From foundation to finish.</b><small>Residential and commercial construction across the Bay Area.</small></span></a>'
+    return f'<div class="dd dd--mega">{feat}<div class="mega__cols">{cols}</div><a class="btn mega__all" href="services.html">View All Services<span class="ar">{I["up"]}</span></a></div>'
+
 def header(active, inner=False):
     lis=[]
     for i,(name,href,sub) in enumerate(NAV):
         cur = ' aria-current="page"' if active==name else ""
-        if sub:
+        if name=="Services" and MIXED:
+            lis.append(f'<li class="has-dd has-mega"><a class="nav__a" href="{href}"{cur} aria-haspopup="true" aria-expanded="false">{name}{I["chev"]}</a>{mega_services()}</li>')
+        elif sub:
             dd="".join(f'<a href="{h}"{" class=%sdd__all%s" % (chr(34),chr(34)) if n.startswith("All ") or n=="About REF Builders" and False else ""}>{E(n)}</a>' for n,h in sub)
             lis.append(f'<li class="has-dd"><a class="nav__a" href="{href}"{cur} aria-haspopup="true" aria-expanded="false">{name}{I["chev"]}</a><div class="dd" role="menu">{dd}</div></li>')
         else:
@@ -213,9 +226,13 @@ def footer(with_band=True, band_h2=None, band_sub=None):
     b = band(*( [band_h2] + ([band_sub] if band_sub else []) )) if (with_band and band_h2) else (band() if with_band else "")
     svc="".join(f'<li><a href="{s["slug"]}.html">{E(s["name"])}</a></li>' for s in SERVICES)
     prj="".join(f'<li><a href="{p["slug"]}.html">{E(p["name"])}</a></li>' for p in PROJECTS)
+    cty="".join(f'<li><a href="{c["slug"]}.html">{E(c["name"])}</a></li>' for c in CITIES)
+    top = (f'''<div class="ftr__top"><p class="ftr__lead">General contractor in Campbell, CA. New homes, remodels, additions, ADUs and commercial work across Santa Clara County, San Mateo County, Alameda County and San Francisco.</p><div class="ftr__cta">{btn("Start Your Project")}<a class="btn btn--glass" href="tel:{BIZ["tel"]}">Call {BIZ["phone"]}<span class="ar">{I["up"]}</span></a></div></div>''') if MIXED else ""
+    areas_col = f'<div><h3>Service Areas</h3><ul>{cty}<li><a href="service-areas.html">All Service Areas</a></li></ul></div>' if MIXED else ""
     return f'''{b}
 <footer class="ftr">
   <div class="wrap">
+    {top}
     <div class="ftr__g">
       <div>
         <img class="ftr__logo" src="assets/img/{"ref-logo-white.png" if ANTON else "ref-logo.png"}" alt="REF Builders" width="588" height="542" loading="lazy">
@@ -233,6 +250,7 @@ def footer(with_band=True, band_h2=None, band_sub=None):
       <div><h3>Company</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="blog.html">Blogs</a></li><li><a href="service-areas.html">Service Areas</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div><h3>Services</h3><ul>{svc}</ul></div>
       <div><h3>Projects</h3><ul>{prj}<li><a href="projects.html">All Projects</a></li></ul></div>
+      {areas_col}
     </div>
   </div>
   <div class="ftr__mapband"><iframe title="REF Builders on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="{GBP_EMBED}"></iframe></div>
@@ -297,10 +315,10 @@ def svc_explorer():
         return f'<a class="sx__tile" href="{s_["slug"]}.html" data-img="assets/img/{s_["img"]}.webp" data-name="{E(s_["name"])}" data-short="{E(s_["short"])}"><span class="sx__thumb">{img(s_["img"], sizes="220px")}</span><span class="sx__name">{E(s_["name"])}</span><span class="sx__go" aria-hidden="true">{I["up"]}</span></a>'
     first=SERVICES[0]
     return f'''<div class="sx rv">
-  <div class="sx__feat"><img src="assets/img/{first["img"]}.webp" alt="" class="sx__big" loading="lazy" width="1800" height="1202"><div class="sx__cap"><span class="pill-badge">{len(SERVICES)} services</span><h3 class="sx__h">{E(first["name"])}</h3><p class="sx__p">{E(first["short"])}</p></div></div>
+  <div class="sx__feat"><img src="assets/img/{first["img"]}.webp" alt="" class="sx__big" loading="lazy" width="1800" height="1202"><div class="sx__cap"><h3 class="sx__h">{E(first["name"])}</h3><p class="sx__p">{E(first["short"])}</p></div></div>
   <div class="sx__list">
-    <div class="sx__grp"><h3 class="sx__gh">Residential construction & remodeling <span>{len(res)}</span></h3><div class="sx__grid">{"".join(tile(x,i) for i,x in enumerate(res))}</div></div>
-    <div class="sx__grp"><h3 class="sx__gh">Commercial & restoration <span>{len(com)}</span></h3><div class="sx__grid">{"".join(tile(x,i) for i,x in enumerate(com))}</div></div>
+    <div class="sx__grp"><h3 class="sx__gh">Residential construction & remodeling</h3><div class="sx__grid">{"".join(tile(x,i) for i,x in enumerate(res))}</div></div>
+    <div class="sx__grp"><h3 class="sx__gh">Commercial & restoration</h3><div class="sx__grid sx__grid--wide">{"".join(tile(x,i) for i,x in enumerate(com))}</div></div>
   </div>
 </div>'''
 
@@ -447,7 +465,7 @@ def page_home():
   <div class="wrap hero__in">
     <div class="hero__grid">
       <div class="hero__head">{eyebrow("General Contractor in Campbell, CA")}<h1 data-split>Built right. <em>From foundation</em> <span class="ol">to finish.</span></h1></div>
-      <div class="hero__side"><p class="hero__sub rv" style="--d:4">New homes, remodels, additions and ADUs across the Bay Area, led by Roberto and Paula with honest communication at every phase.</p><div class="rv" style="--d:5">{btn("Start Your Project", light=True)}</div></div>
+      <div class="hero__side"><p class="hero__sub rv" style="--d:4">New homes, remodels, additions and ADUs across the Bay Area, led by Roberto and Paula with honest communication at every phase.</p><div class="rv hero__btns" style="--d:5">{btn("Start Your Project", light=True)}<a class="btn btn--glass" href="projects.html">View Portfolio<span class="ar">{I["up"]}</span></a></div></div>
     </div>
   </div>
 </section>
@@ -468,7 +486,6 @@ def page_home():
   </div>
 </div></section>
 
-{marquee()}
 
 <section class="sec sec--stone grid-bg" aria-labelledby="why-h"><div class="wrap">
   <div class="head-row"><div>{eyebrow("Why choose us")}<h2 id="why-h" data-split>Four commitments. <em>One standard on every job.</em></h2></div><p class="lede rv">We would rather tell you the truth and fix a problem than sell you an image.</p></div>
@@ -476,8 +493,9 @@ def page_home():
 </div></section>
 
 <section class="sec" aria-labelledby="svc-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Services")}<h2 id="svc-h" data-split>Find your service. <em>From the foundation up.</em></h2></div><div><p class="lede rv">Eight residential and commercial services, each delivered with the same care for structure and finish.</p><div class="rv" style="margin-top:22px">{link("All services","services.html")}</div></div></div>
+  <div class="head-row"><div>{eyebrow("Services")}<h2 id="svc-h" data-split>Find your service. <em>From the foundation up.</em></h2></div></div>
   {svc_explorer()}
+  <div class="sx__more rv">{btn("View All Services","services.html")}</div>
 </div></section>
 
 {steps_cards(PROCESS)}
@@ -495,7 +513,7 @@ def page_home():
 
 <section class="sec sec--tight" aria-labelledby="proj-h"><div class="wrap wrap--wide">
   <div class="inset">
-    <div class="inset__bg">{img("drone-rear", sizes="100vw", para=True)}</div>
+    <div class="inset__bg">{img("int-kitchen-island", sizes="100vw", para=True)}</div>
     <div class="inset__top">{eyebrow("Featured projects")}<h2 id="proj-h" data-split>Real work. <em>Built to be seen up close.</em></h2></div>
     <div class="inset__cards">{"".join(f'<a class="glass rv" style="--d:{i}" href="{p["slug"]}.html"><span class="glass__img">{img(p["img"], sizes="140px")}</span><span class="glass__t"><span class="tag">{E(p["type"])}</span><b>{E(p["name"])}</b><span class="glass__go">View Project {I["ar"]}</span></span></a>' for i,p in enumerate(PROJECTS))}<a class="glass glass--all rv" style="--d:2" href="projects.html"><span class="glass__t"><span class="tag">Portfolio</span><b>All projects</b><span class="glass__go">View all {I["ar"]}</span></span></a></div>
   </div>
