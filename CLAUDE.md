@@ -122,6 +122,7 @@ Shared components (in `site.css`, defined once for both versions):
 - How we work step "Meet at the office" is now "Consultation" (`content.py`).
 - Featured projects panel uses the kitchen photo (`int-kitchen-island`) instead of the rear drone shot.
 - Footer: a top row with a short lead and Start Your Project / Call buttons, plus a Service Areas column (5 columns on desktop). Credit bar unchanged.
+- Eyebrows (Dec 3, Anthony): back to the v2 pill on every eyebrow (red dot, running red border, 5px corners) and the v2 dot on inner-page kickers; the v3 hairline small-caps style was removed from `mixed.css`.
 - Open for Aryan: the second hero button and the hero label go beyond "H1, subtitle and one button".
 
 ## Open items before handoff or launch

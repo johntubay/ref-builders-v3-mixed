@@ -46,13 +46,10 @@ body{background:var(--paper)}
 /* inner page hero: a dark band under the dark header, then the light page */
 .phero{background:radial-gradient(1100px 460px at 85% 0%,rgba(217,22,29,.06),transparent 60%),var(--paper)}
 
-/* elegant eyebrows: tracked small caps after a red hairline, no pill, no running border */
-.eyebrow,.sec--stone .eyebrow,.sec--dark .eyebrow,.hero .eyebrow,.fband .eyebrow,.inset .eyebrow{background:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;gap:14px;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase}
-.eyebrow::before{width:34px;height:1.5px;border-radius:0!important;animation:none;background:linear-gradient(90deg,#dc1d24,#b3121a)}
-.eyebrow::after{display:none}
-.head-row .eyebrow{justify-content:inherit}
-.ihero__kicker{gap:14px;letter-spacing:.24em;font-size:12px}
-.ihero__kicker::before{width:34px;height:1.5px;border-radius:0!important;box-shadow:none;background:linear-gradient(90deg,#dc1d24,#b3121a)}
+/* eyebrows: the v2 pill (site.css) with a red dot and running red border, kept as in Version 2 (Anthony, Dec 3).
+   Dark textured sections get v2's translucent white pill. */
+.grid-bg .eyebrow,.grid-bg.sec--stone .eyebrow{background:rgba(255,255,255,.07)}
+.hero__head .eyebrow{align-self:center}
 
 /* light-section cards: white on ivory, softer shadow, hairline edge */
 .scard{background:#fff;border:1px solid var(--line);box-shadow:0 30px 60px -46px rgba(21,23,21,.35)}
@@ -262,15 +259,10 @@ html.lenis,html.lenis body{height:auto}
 .hero .split .w>span{transition-delay:calc(var(--i) * 55ms + 200ms)}
 /* hero content is sequenced by motion.js (GSAP), so the CSS fade-up stands down there */
 .js-motion .hero .rv{opacity:1;transform:none;transition:none}
-.js-motion .hero .eyebrow::before{transition-delay:.9s}
 
 /* soft rise */
 .rv{transform:translateY(30px);transition:opacity 1s var(--p3),transform 1s var(--p3);transition-delay:calc(var(--d,0) * 100ms)}
 
-/* eyebrow rules draw in */
-.eyebrow::before,.ihero__kicker::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.4s var(--p4io) .15s}
-.eyebrow.in::before{transform:none}
-.ihero__kicker::before{animation:ih-rule 1.4s var(--p4io) .5s both}
 @keyframes ih-rule{from{transform:scaleX(0)}to{transform:none}}
 
 /* photos are uncovered from the bottom up, settling from a slight zoom */
@@ -306,19 +298,12 @@ main>.sec:not(.grid-bg):not(.sec--dark)+.sec:not(.grid-bg):not(.sec--dark)::befo
 
 @media (prefers-reduced-motion:reduce){
   .split .w>span,.rv,.wipe>img{opacity:1!important;filter:none!important;transform:none!important;clip-path:none!important;transition:none!important}
-  .eyebrow::before,.ihero__kicker::before{transform:none;transition:none;animation:none}
 }
 
 /* decorative outlines (the About house) never cause sideways scroll; clip keeps sticky cards working */
 main>section{overflow-x:clip}
 
-/* Version 3 homepage hero: Pruneyard animation with the v2 centred-and-low layout (Dec 1 feedback).
-   The eyebrow keeps Pruneyard's glass pill. */
-.hero__head .eyebrow{align-self:center}
-/* glass pill label with a small red dot (the house icon was dropped on Dec 2) */
-.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:10px 16px!important;background:rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:14px;font-weight:500;letter-spacing:.02em;text-transform:none}
-.hero .eyebrow::before,.js-motion .hero .eyebrow::before{width:7px;height:7px;flex:none;border-radius:50%!important;transform:none;transition:none;background:var(--red)}
-@media (max-width:640px){.hero .eyebrow{font-size:13px}}
+/* Version 3 homepage hero: Pruneyard animation with the v2 centred-and-low layout (Dec 1 feedback). */
 
 /* ---------------------------------------------------------------
    Version 3: roofline shape divider (Dec 1 feedback)
