@@ -421,3 +421,28 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .hero__pause.is-paused .i-play{display:block}
 /* footer credit and legal links read as links without relying on colour (WCAG 1.4.1, Section B) */
 .ftr__base a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* mobile and tablet menu (Dec 4): compact caps rows, visible toggles, tidy sub-links, CTA in view */
+.mnav{padding:104px var(--gutter) 32px}
+.mnav>ul{max-width:640px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1)}
+.mnav>ul>li{border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav__row{gap:16px;min-height:60px}
+.mnav__row a{flex:1;display:flex;align-items:center;min-height:60px;padding:8px 0;font-family:var(--head);font-weight:400;font-synthesis-weight:none;font-size:24px;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:#f4efe6;transition:color .25s}
+.mnav__row a:hover,.mnav__row a:focus-visible,.mnav li.is-open>.mnav__row a{color:#fff}
+.mnav__tg{flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#f4efe6;transition:background .25s,border-color .25s}
+.mnav__tg svg{width:12px;color:inherit;stroke:currentColor}
+.mnav__tg:hover{border-color:rgba(255,255,255,.45)}
+.mnav li.is-open .mnav__tg{background:#d9161d;border-color:#d9161d;color:#fff}
+.mnav__tg:focus-visible,.mnav__row a:focus-visible,.mnav__sub a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mnav__sub>div{visibility:hidden;transition:visibility 0s .45s}
+.mnav li.is-open .mnav__sub>div{visibility:visible;transition:visibility 0s}
+.mnav__sub>div{display:grid;margin-left:2px;padding-left:18px;border-left:2px solid #d9161d}
+.mnav__sub a{display:flex;align-items:center;min-height:44px;padding:6px 0;font-family:var(--body);font-size:16px;line-height:1.35;letter-spacing:.01em;color:#c9ccc7;transition:color .25s}
+.mnav__sub a:hover,.mnav__sub a:focus-visible{color:#fff}
+.mnav__sub a:last-child{margin-bottom:0}
+.mnav li.is-open .mnav__sub{padding-bottom:16px}
+.mnav__foot{max-width:640px;margin:28px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
+.mnav__foot .hdr__tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--body);font-size:18px;font-weight:500;color:#f4efe6}
+.mnav__foot .hdr__tel svg{width:18px;height:18px;color:#d9161d}
+@media (min-width:600px){.mnav{padding-top:120px}.mnav__row,.mnav__row a{min-height:68px}.mnav__row a{font-size:30px}.mnav__sub a{font-size:17px}}
+@media (max-width:420px){.mnav__foot{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){.mnav__sub>div,.mnav li.is-open .mnav__sub>div{transition:none}}
