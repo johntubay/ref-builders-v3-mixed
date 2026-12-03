@@ -376,3 +376,10 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .head-row--c{display:flex;justify-content:center;text-align:center}
 .head-row--c h2{margin-inline:auto}
 .head-row--c h2[data-split]::after{margin-inline:auto;transform-origin:center;background:linear-gradient(90deg,rgba(255,107,111,0) 0%,#d9161d 50%,rgba(255,107,111,0) 100%)}
+
+/* one button size everywhere (Dec 3 feedback): same height, type, padding and width,
+   header and mega menu included; the arrow circle stays 42px. Form submits match too. */
+.btn,.hdr .btn,.hdr__cta .btn,.mega__all,.fband .btn,.form .btn{box-sizing:border-box;height:56px;min-height:56px;min-width:256px;padding:7px 7px 7px 24px;gap:14px;justify-content:space-between;font-size:12.5px;letter-spacing:.14em}
+.btn .ar{width:42px;height:42px;flex:none}
+.fband .form .btn,.form .full>.btn,.form button.btn[type=submit]{width:auto;padding-left:24px;font-size:12.5px}
+@media (max-width:640px){.btn,.hdr .btn,.hdr__cta .btn,.mega__all,.fband .btn,.form .btn{min-width:min(256px,100%)}}
