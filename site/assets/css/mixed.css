@@ -383,3 +383,17 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .btn .ar{width:42px;height:42px;flex:none}
 .fband .form .btn,.form .full>.btn,.form button.btn[type=submit]{width:auto;padding-left:24px;font-size:12.5px}
 @media (max-width:640px){.btn,.hdr .btn,.hdr__cta .btn,.mega__all,.fband .btn,.form .btn{min-width:min(256px,100%)}}
+
+/* tablet and mobile polish (Dec 3) */
+@media (max-width:1240px){
+  .ftr__g{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+}
+@media (max-width:640px){
+  /* footer links in two columns instead of five stacked lists, with larger tap targets */
+  .ftr__g{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .ftr__g ul a{display:inline-block;padding:5px 0}
+  .ftr__top{flex-direction:column;align-items:flex-start}
+  /* long commercial and fire service names get the full row */
+  .sx__grid--wide{grid-template-columns:1fr}
+  .cstrip .btn{width:auto}
+}

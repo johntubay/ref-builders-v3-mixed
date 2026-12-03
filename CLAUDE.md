@@ -124,6 +124,7 @@ Shared components (in `site.css`, defined once for both versions):
 - Footer: a top row with a short lead and Start Your Project / Call buttons, plus a Service Areas column (5 columns on desktop). Credit bar unchanged.
 - Homepage Services heading is centred (`.head-row--c`: eyebrow, H2 and a centred red rule).
 - One button size everywhere (Dec 3): 256x56, 12.5px type, 42px arrow, header, mega menu and form submits included (end of `mixed.css`).
+- Tablet and mobile polish (Dec 3): footer link columns sit 4 across on tablet and 2 across on phones (larger tap targets), the Commercial & Restoration tiles go full width on phones, and the inner-page CTA strip button keeps the shared size.
 - Eyebrows (Dec 3, Anthony): back to the v2 pill on every eyebrow (red dot, running red border, 5px corners) and the v2 dot on inner-page kickers; the v3 hairline small-caps style was removed from `mixed.css`.
 - Open for Aryan: the second hero button and the hero label go beyond "H1, subtitle and one button".
 
