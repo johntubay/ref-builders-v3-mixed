@@ -505,7 +505,7 @@ def page_home():
   <div class="mappanel rv">
     {area_map()}
     <div class="mapside">
-      <div class="mapcard"><div class="img">{img("drone-oblique", sizes="(max-width:960px) 100vw, 30vw")}</div><span class="pill-badge pill-badge--glass">Office in Campbell</span><h3>Four Bay Area regions</h3><p>Santa Clara County, San Mateo County, Alameda County and San Francisco.</p>{btn("View Service Areas","service-areas.html", light=True)}</div>
+      <div class="mapcard"><div class="img">{img("office-stock", alt="", sizes="(max-width:960px) 100vw, 30vw")}</div><span class="pill-badge pill-badge--glass">Office in Campbell</span><h3>Four Bay Area regions</h3><p>Santa Clara County, San Mateo County, Alameda County and San Francisco.</p>{btn("View Service Areas","service-areas.html", light=True)}</div>
       <div class="mapcard mapcard--list"><h3>Where is your project?</h3>{county_list()}</div>
     </div>
   </div>
