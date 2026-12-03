@@ -119,17 +119,40 @@ MEGA_COLS=[
  ("New construction",["new-home-construction","home-additions","accessory-dwelling-unit-construction"]),
  ("Commercial & restoration",["commercial-construction-tenant-improvements","fire-restoration-reconstruction"]),
 ]
-def mega_services():
-    cols="".join(f'<div class="mega__col"><p class="mega__h">{E(h)}</p>'+"".join(f'<a href="{sl}.html">{E(SVC[sl]["name"])}</a>' for sl in sls)+'</div>' for h,sls in MEGA_COLS)
-    feat=f'<a class="mega__feat" href="services.html"><span class="mega__img">{img("int-kitchen-island", sizes="300px")}</span><span class="mega__cap"><b>From foundation to finish.</b><small>Residential and commercial construction across the Bay Area.</small></span></a>'
-    return f'<div class="dd dd--mega" id="dd-services">{feat}<div class="mega__cols">{cols}</div><a class="btn mega__all" href="services.html">View All Services<span class="ar">{I["up"]}</span></a></div>'
+def mega(key, feat_img, feat_href, feat_title, feat_text, cols, all_label, all_href):
+    """One mega dropdown design for every desktop parent (Dec 4: all dropdowns match Services)."""
+    c="".join(f'<div class="mega__col"><p class="mega__h">{E(h)}</p>'+"".join(f'<a href="{hr}">{E(n)}</a>' for n,hr in links)+'</div>' for h,links in cols)
+    feat=f'<a class="mega__feat" href="{feat_href}"><span class="mega__img">{img(feat_img, sizes="300px")}</span><span class="mega__cap"><b>{E(feat_title)}</b><small>{E(feat_text)}</small></span></a>'
+    return f'<div class="dd dd--mega" id="dd-{key}" style="--mcols:{len(cols)}">{feat}<div class="mega__cols">{c}</div><a class="btn mega__all{' is-long' if len(all_label)>20 else ''}" href="{all_href}">{E(all_label)}<span class="ar">{I["up"]}</span></a></div>'
+
+def mega_for(name):
+    if name=="Services":
+        cols=[(h,[(SVC[sl]["name"], sl+".html") for sl in sls]) for h,sls in MEGA_COLS]
+        return mega("services","int-kitchen-island","services.html","From foundation to finish.","Residential and commercial construction across the Bay Area.",cols,"View All Services","services.html")
+    if name=="About":
+        cols=[("Company",[("About REF Builders","about.html")]),("Resources",[("FAQs","faqs.html"),("Blogs","blog.html")])]
+        return mega("about","int-great-room","about.html","One team, from foundation to final finish.","Led by Roberto and Paula, based in Campbell, CA.",cols,"Learn More About Us","about.html")
+    if name=="Projects":
+        types=[]
+        for pr in PROJECTS:
+            if pr["type"] not in types: types.append(pr["type"])
+        cols=[(t,[(pr["name"], pr["slug"]+".html") for pr in PROJECTS if pr["type"]==t]) for t in types]
+        return mega("projects","ext-front","projects.html","Real work, real photos.","Recent projects by REF Builders, from structure to the final finish.",cols,"View All Projects","projects.html")
+    if name=="Service Areas":
+        counties=[]
+        for c in CITIES:
+            if c["county"] not in counties: counties.append(c["county"])
+        cols=[(k,[(c["name"], c["slug"]+".html") for c in CITIES if c["county"]==k]) for k in counties]
+        return mega("service-areas","drone-top","service-areas.html","Serving the Bay Area.","Santa Clara, San Mateo and Alameda counties and San Francisco.",cols,"View All Service Areas","service-areas.html")
+    return ""
 
 def header(active, inner=False):
     lis=[]
     for i,(name,href,sub) in enumerate(NAV):
         cur = ' aria-current="page"' if active==name else ""
-        if name=="Services" and MIXED:
-            lis.append(f'<li class="has-dd has-mega"><a class="nav__a" href="{href}"{cur} aria-expanded="false" aria-controls="dd-services">{name}{I["chev"]}</a>{mega_services()}</li>')
+        if sub and MIXED:
+            key=name.lower().replace(' ','-')
+            lis.append(f'<li class="has-dd has-mega"><a class="nav__a" href="{href}"{cur} aria-expanded="false" aria-controls="dd-{key}">{name}{I["chev"]}</a>{mega_for(name)}</li>')
         elif sub:
             dd="".join(f'<a href="{h}"{" class=%sdd__all%s" % (chr(34),chr(34)) if n.startswith("All ") or n=="About REF Builders" and False else ""}>{E(n)}</a>' for n,h in sub)
             lis.append(f'<li class="has-dd"><a class="nav__a" href="{href}"{cur} aria-expanded="false" aria-controls="dd-{name.lower().replace(' ','-')}">{name}{I["chev"]}</a><div class="dd" id="dd-{name.lower().replace(' ','-')}">{dd}</div></li>')
