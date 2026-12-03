@@ -397,3 +397,8 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
   .sx__grid--wide{grid-template-columns:1fr}
   .cstrip .btn{width:auto}
 }
+
+/* footer column headings: Anton, larger and wider, on a hairline with a short red segment (Dec 3 feedback) */
+.ftr .ftr__g h3{position:relative;font-family:var(--head);font-weight:400;font-synthesis-weight:none;font-size:clamp(20px,1.6vw,24px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ftr .ftr__g h3::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:linear-gradient(90deg,#dc1d24,#b3121a)}
+@media (max-width:640px){.ftr .ftr__g h3{font-size:19px;margin-bottom:16px;padding-bottom:12px}}
