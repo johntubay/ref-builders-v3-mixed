@@ -425,8 +425,8 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .mnav{padding:104px var(--gutter) 32px}
 .mnav>ul{max-width:640px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1)}
 .mnav>ul>li{border-bottom:1px solid rgba(255,255,255,.1)}
-.mnav__row{gap:16px;min-height:60px}
-.mnav__row a{flex:1;display:flex;align-items:center;min-height:60px;padding:8px 0;font-family:var(--head);font-weight:400;font-synthesis-weight:none;font-size:24px;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:#f4efe6;transition:color .25s}
+.mnav__row{gap:16px;min-height:56px}
+.mnav__row a{flex:1;display:flex;align-items:center;min-height:56px;padding:8px 0;font-family:var(--head);font-weight:400;font-synthesis-weight:none;font-size:20px;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;color:#f4efe6;transition:color .25s}
 .mnav__row a:hover,.mnav__row a:focus-visible,.mnav li.is-open>.mnav__row a{color:#fff}
 .mnav__tg{flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#f4efe6;transition:background .25s,border-color .25s}
 .mnav__tg svg{width:12px;color:inherit;stroke:currentColor}
@@ -443,6 +443,6 @@ main>section.grid-bg,main>section.hero{border-radius:0!important}
 .mnav__foot{max-width:640px;margin:28px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
 .mnav__foot .hdr__tel{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--body);font-size:18px;font-weight:500;color:#f4efe6}
 .mnav__foot .hdr__tel svg{width:18px;height:18px;color:#d9161d}
-@media (min-width:600px){.mnav{padding-top:120px}.mnav__row,.mnav__row a{min-height:68px}.mnav__row a{font-size:30px}.mnav__sub a{font-size:17px}}
+@media (min-width:600px){.mnav{padding-top:120px}.mnav__row,.mnav__row a{min-height:62px}.mnav__row a{font-size:24px}.mnav__sub a{font-size:17px}}
 @media (max-width:420px){.mnav__foot{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.mnav__sub>div,.mnav li.is-open .mnav__sub>div{transition:none}}
