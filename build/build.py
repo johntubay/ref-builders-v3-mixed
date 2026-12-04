@@ -131,7 +131,7 @@ def mega_for(name):
         return mega("services","int-kitchen-island","services.html","From foundation to finish.","Residential and commercial construction across the Bay Area.",cols,"View All Services","services.html")
     if name=="About":
         cols=[("Company",[("About REF Builders","about.html")]),("Resources",[("FAQs","faqs.html"),("Blogs","blog.html")])]
-        return mega("about","int-great-room","about.html","One team, from foundation to final finish.","Led by Roberto and Paula, based in Campbell, CA.",cols,"Learn More About Us","about.html")
+        return mega("about","int-great-room","about.html","One team, from foundation to final finish.","Residential and commercial general contractor in Campbell, CA.",cols,"Learn More About Us","about.html")
     if name=="Projects":
         types=[]
         for pr in PROJECTS:
@@ -472,8 +472,8 @@ HOME_FAQ=[
  ("What types of projects does REF Builders take on?","New homes, full home remodels, kitchen and bathroom remodels, home additions, ADUs, commercial construction and tenant improvements, and fire restoration and reconstruction."),
  ("Where is REF Builders located?","Our office is at 710 E McGlincy Ln, Ste 109 in Campbell, CA. We serve Santa Clara County, San Mateo County, Alameda County and San Francisco."),
  ("Do I need plans before I call you?","No. We can introduce you to architect and engineering partners, support the design and engineering process, and begin construction once your plans are approved."),
- ("Who runs REF Builders?","REF Builders is led by Roberto Flamenco and Paula. Roberto focuses on rough construction, foundations, framing and engineering coordination, and Paula coordinates finishes."),
- ("How do you keep clients informed?","Before each phase we explain what is happening, the expected dates and which selections are due. You can reach Roberto and Paula directly."),
+ ("What experience does REF Builders bring?","More than 25 years of hands-on construction experience, from foundations, framing and engineering coordination through to the final finishes."),
+ ("How do you keep clients informed?","Before each phase we explain what is happening, the expected dates and which selections are due. You can reach our team directly by phone or email."),
  ("When do I need to choose finishes?","Some choices are needed early. Bathroom valves and kitchen layouts, for example, are required during rough plumbing. We give you a list of deadlines tied to each phase."),
  ("How do you handle changes during the project?","We discuss every change with you, explain the effect on the work and document it in writing before it is done."),
  ("Can I see your work before hiring you?","Yes. We share current projects, photos and videos so you can judge our construction and finishes."),
@@ -492,7 +492,7 @@ def page_home():
   <div class="wrap hero__in">
     <div class="hero__grid">
       <div class="hero__head">{eyebrow("General Contractor in Campbell, CA")}<h1 data-split>Built right. <em>From foundation</em> <span class="ol">to finish.</span></h1></div>
-      <div class="hero__side"><p class="hero__sub rv" style="--d:4">New homes, remodels, additions and ADUs across the Bay Area, led by Roberto and Paula with honest communication at every phase.</p><div class="rv hero__btns" style="--d:5">{btn("Start Your Project", light=True)}<a class="btn btn--glass" href="projects.html">View Portfolio<span class="ar">{I["up"]}</span></a></div></div>
+      <div class="hero__side"><p class="hero__sub rv" style="--d:4">New homes, remodels, additions and ADUs across the Bay Area, with honest communication at every phase.</p><div class="rv hero__btns" style="--d:5">{btn("Start Your Project", light=True)}<a class="btn btn--glass" href="projects.html">View Portfolio<span class="ar">{I["up"]}</span></a></div></div>
     </div>
   </div>
 </section>
@@ -501,8 +501,8 @@ def page_home():
   <div class="ab__txt">
     {eyebrow("About REF Builders")}
     <h2 id="about-h" data-split>One team, from foundation <em>to final finish.</em></h2>
-    <p class="lede rv">REF Builders is a residential and commercial general contractor in Campbell, led by Roberto Flamenco and Paula.</p>
-    <p class="rv muted">Roberto began in construction after arriving in the United States at 17 and brings more than 25 years of hands-on experience in foundations, framing and engineering coordination. Paula coordinates the finishes that bring a completed property together.</p>
+    <p class="lede rv">REF Builders is a residential and commercial general contractor in Campbell, CA, building new homes, remodels, additions and ADUs across the Bay Area.</p>
+    <p class="rv muted">Our team brings more than 25 years of hands-on experience, from foundations, framing and engineering coordination to the finishes that bring a completed property together.</p>
     <div class="ab__cta rv">{btn("Start Your Project")}<a class="link-ar" href="tel:{BIZ["tel"]}">Call {BIZ["phone"]}{I["ar"]}</a></div>
   </div>
   <div class="ab__media">

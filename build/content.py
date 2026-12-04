@@ -238,13 +238,13 @@ PROCESS = [
   ("Design and engineering","We stay involved while your plans are designed and engineered, offering practical input where a detail can be built more simply."),
   ("Agreement after approval","Once your plans are approved, we sign the construction agreement based on the real, approved design."),
   ("Phases, dates and selections","Before each phase you know what is happening, how long it should take and which selections are due, from bathroom valves to kitchen layouts."),
-  ("Finishes and turnkey completion","Paula coordinates the finishes and we hand over a completed, move-in ready space, with support for covered warranty items afterward."),
+  ("Finishes and turnkey completion","We coordinate the finishes and hand over a completed, move-in ready space, with support for covered warranty items afterward."),
 ]
 
 WHY = [
   ("Attention to the small details","We are known for the quality of our finishes. The small things are what our clients notice, so they are what we watch most closely."),
   ("Honesty first","We tell you the truth about your project, even when something goes wrong. If we make a mistake, we say so, correct it and keep you informed."),
-  ("A couple who work as one team","Roberto and Paula support each other on every job. If one cannot solve something, the other steps in, so you are never waiting on an answer."),
+  ("One team from start to finish","The same team guides your project from rough construction to final finishes, so you always know who to call and get clear answers quickly."),
   ("Support after the keys","We do not finish a project and disappear. Covered warranty issues are handled under the terms in your agreement."),
 ]
 
