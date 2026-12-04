@@ -723,12 +723,21 @@ def page_project(p):
     s+=header("Projects")
     s+=phero(p["h1"], p["intro"], p["img"], [("Projects","projects.html"),(p["name"],None)], cta=False)
     scope="".join(f'<div class="rv" style="--d:{i%3}"><span class="ic">{i+1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(p["scope"]))
-    gal="".join(f'<figure class="rv"><div class="img {"ar-169" if (i%6) in (0,5) else "ar-43"} wipe">{img(g)}</div></figure>' for i,g in enumerate(p["gallery"]))
+    def lb(g, cls, grp, sizes="(max-width: 960px) 100vw, 50vw"):
+        return f'<a class="lb img {cls} wipe" href="assets/img/{g}.webp" data-lb="{grp}" aria-label="Enlarge photo: {E(ALT.get(g,""))}">{img(g, sizes=sizes)}<span class="lb__ic" aria-hidden="true">{I["up"]}</span></a>'
+    gal="".join(f'<figure class="rv">{lb(g, "ar-169" if (i%6) in (0,5) else "ar-43", "gallery")}</figure>' for i,g in enumerate(p["gallery"]))
+    sc=[p["gallery"][0],p["gallery"][2],p["gallery"][3]]
+    showcase=f'''<section class="sec sec--dark" aria-labelledby="sc-h"><div class="wrap">
+  <div class="head-row"><div>{eyebrow("Showcase")}<h2 id="sc-h" data-split>The Finished Project</h2></div><div class="rv"><p class="lede">A closer look at the finished work, from the first view to the final details.</p>{link("View Full Gallery","#gallery")}</div></div>
+  <div class="showcase">{lb(sc[0],"showcase__a","showcase","(max-width: 960px) 100vw, 60vw")}{lb(sc[1],"showcase__b","showcase","(max-width: 960px) 100vw, 40vw")}{lb(sc[2],"showcase__c","showcase","(max-width: 960px) 100vw, 40vw")}</div>
+</div></section>'''
+    ocards="".join(f'<article class="ocard rv"><div class="ocard__img img">{img(o["img"], sizes="(max-width: 960px) 100vw, 50vw")}</div><div class="ocard__b"><span class="card__n">{E(o["type"])}</span><h3>{E(o["name"])}</h3><p>{E(o["intro"])}</p><a class="link-ar" href="{o["slug"]}.html">View Project{I["ar"]}</a></div></article>' for o in other)
     s+=f'''<main id="main">
 <section class="sec" aria-labelledby="po-h"><div class="wrap">
   {eyebrow("Project overview")}<h2 id="po-h" data-split>Project Overview</h2>
   <div class="facts rv"><div><span class="tag">Location</span><b>{E(p["city"])}</b></div><div><span class="tag">Project type</span><b>{E(p["type"])}</b></div><div><span class="tag">Role</span><b>General contractor</b></div><div><span class="tag">Delivery</span><b>Structure to finish</b></div></div>
 </div></section>
+{showcase}
 <section class="sec sec--stone" aria-labelledby="sw-h"><div class="wrap">
   <div class="head-row"><div>{eyebrow("Scope of work")}<h2 id="sw-h" data-split>Scope of Work</h2></div></div>
   <div class="scope" style="grid-template-columns:repeat(2,minmax(0,1fr))">{scope}</div>
@@ -741,14 +750,14 @@ def page_project(p):
 <section class="sec sec--dark" aria-labelledby="dr-h"><div class="wrap g2 g2--top">
   <div>{eyebrow("Delivery")}<h2 id="dr-h" data-split>Delivery and Results</h2></div><p class="lede rv">{E(p["result"])}</p>
 </div></section>
-<section class="sec" aria-labelledby="gl-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Gallery")}<h2 id="gl-h" data-split>Project Gallery</h2></div></div>
+<section class="sec" id="gallery" aria-labelledby="gl-h"><div class="wrap">
+  <div class="head-row"><div>{eyebrow("Gallery")}<h2 id="gl-h" data-split>Project Gallery</h2></div><p class="lede rv">Select any photo to view it full size.</p></div>
   <div class="gallery">{gal}</div>
 </div></section>
 <section class="sec sec--stone" aria-labelledby="mp-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("More projects")}<h2 id="mp-h" data-split>More Projects</h2></div><div class="rv">{link("View All Projects","projects.html")}</div></div>
-  <div class="g2" style="gap:24px">{"".join(f'<article class="card rv"><div class="card__img">{img(o["img"])}</div><div class="card__b"><span class="card__n">{E(o["type"])}</span><h3>{E(o["name"])}</h3><p>{E(o["intro"])}</p><a class="link-ar" href="{o["slug"]}.html">View Project{I["ar"]}</a></div></article>' for o in other)}
-  <div class="rv"><h3 style="font-size:20px">Related services</h3><div class="related" style="grid-template-columns:1fr">{"".join(f'<a class="rlink" href="{r}.html">{E(SVC[r]["name"])}{I["ar"]}</a>' for r in p["related"])}<a class="rlink" href="service-areas.html">Service Areas{I["ar"]}</a></div></div></div>
+  <div class="head-row"><div>{eyebrow("Other projects")}<h2 id="mp-h" data-split>Other Projects</h2></div><div class="rv">{link("View All Projects","projects.html")}</div></div>
+  <div class="oprojects">{ocards}</div>
+  <div class="orel rv"><h3>Related services</h3><div class="orel__links">{"".join(f'<a class="rlink" href="{r}.html">{E(SVC[r]["name"])}{I["ar"]}</a>' for r in p["related"])}<a class="rlink" href="service-areas.html">Service Areas{I["ar"]}</a></div></div>
 </div></section>
 </main>'''
     s+=footer(True,"Want Results Like These?")

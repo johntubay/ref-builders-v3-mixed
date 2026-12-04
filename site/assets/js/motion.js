@@ -21,7 +21,7 @@
     if(G){ lenis.on("scroll",ScrollTrigger.update); gsap.ticker.add(function(t){lenis.raf(t*1000);}); gsap.ticker.lagSmoothing(0); }
     else { (function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0); }
     /* pause while the mobile menu is open */
-    new MutationObserver(function(){ d.body.classList.contains("menu-open")?lenis.stop():lenis.start(); })
+    new MutationObserver(function(){ (d.body.classList.contains("menu-open")||d.body.classList.contains("lb-open"))?lenis.stop():lenis.start(); })
       .observe(d.body,{attributes:true,attributeFilter:["class"]});
     /* same-page anchors glide instead of jumping */
     $$('a[href^="#"]').forEach(function(a){

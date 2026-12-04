@@ -368,3 +368,48 @@
   b.addEventListener("click",function(){ set(b.getAttribute("aria-pressed")!=="true"); });
   set(start);
 })();
+
+/* Project photo viewer (Dec 5): links with data-lb open a native modal dialog with
+   previous/next, arrow keys, Escape and a live "Photo n of N" label. Grouped per data-lb value. */
+(function(){
+  var d=document, links=[].slice.call(d.querySelectorAll("a[data-lb]"));
+  if(!links.length||!window.HTMLDialogElement) return;
+  var svg=function(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+p+'"/></svg>';};
+  var dlg=d.createElement("dialog");
+  dlg.className="lbx"; dlg.setAttribute("aria-label","Photo viewer"); dlg.setAttribute("data-lenis-prevent","");
+  dlg.innerHTML='<figure class="lbx__fig"><img class="lbx__img" alt=""><figcaption class="lbx__cap"><span class="lbx__txt"></span><span class="lbx__n" aria-live="polite"></span></figcaption></figure>'+
+    '<button class="lbx__btn lbx__close" type="button" aria-label="Close photo viewer">'+svg("M6 6l12 12M18 6L6 18")+'</button>'+
+    '<button class="lbx__btn lbx__prev" type="button" aria-label="Previous photo">'+svg("M15 5l-7 7 7 7")+'</button>'+
+    '<button class="lbx__btn lbx__next" type="button" aria-label="Next photo">'+svg("M9 5l7 7-7 7")+'</button>';
+  d.body.appendChild(dlg);
+  var im=dlg.querySelector(".lbx__img"), txt=dlg.querySelector(".lbx__txt"), num=dlg.querySelector(".lbx__n");
+  var group=[], idx=0, opener=null;
+  function show(i){
+    idx=(i+group.length)%group.length;
+    var a=group[idx], src=a.querySelector("img");
+    im.src=a.getAttribute("href"); im.alt=src?src.alt:"";
+    txt.textContent=src?src.alt:""; num.textContent="Photo "+(idx+1)+" of "+group.length;
+    var many=group.length>1; dlg.querySelector(".lbx__prev").hidden=!many; dlg.querySelector(".lbx__next").hidden=!many;
+  }
+  function close(){ dlg.close(); }
+  links.forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault(); opener=a;
+      group=links.filter(function(x){return x.getAttribute("data-lb")===a.getAttribute("data-lb");});
+      show(group.indexOf(a)); d.body.classList.add("lb-open"); dlg.showModal();
+      dlg.querySelector(".lbx__close").focus();
+    });
+  });
+  dlg.addEventListener("close",function(){ d.body.classList.remove("lb-open"); im.removeAttribute("src"); if(opener) opener.focus(); });
+  dlg.querySelector(".lbx__close").addEventListener("click",close);
+  dlg.querySelector(".lbx__prev").addEventListener("click",function(){show(idx-1);});
+  dlg.querySelector(".lbx__next").addEventListener("click",function(){show(idx+1);});
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) close(); });
+  dlg.addEventListener("keydown",function(e){
+    if(e.key==="ArrowLeft"){e.preventDefault();show(idx-1);}
+    else if(e.key==="ArrowRight"){e.preventDefault();show(idx+1);}
+  });
+  var x0=null;
+  dlg.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});
+  dlg.addEventListener("touchend",function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) show(idx+(dx<0?1:-1)); x0=null; });
+})();
