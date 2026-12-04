@@ -515,7 +515,7 @@ def page_home():
 
 
 <section class="sec sec--stone grid-bg" aria-labelledby="why-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Why choose us")}<h2 id="why-h" data-split>Four commitments. <em>One standard on every job.</em></h2></div><p class="lede rv">We would rather tell you the truth and fix a problem than sell you an image.</p></div>
+  <div class="head-row"><div>{eyebrow("Why choose us")}<h2 id="why-h" data-split>Four commitments. <em>One standard on every job.</em></h2></div><p class="lede rv">Precision in every detail, honesty at every phase, and craftsmanship that lasts long after the final walkthrough.</p></div>
   <div class="vcards">{"".join(f'<article class="vcard rv" style="--d:{i}"><div class="vcard__img">{img(VAL_IMG[i], sizes="(max-width:960px) 50vw, 25vw")}</div><div class="vcard__b"><h3>{E(t)}</h3><p>{E(d)}</p></div></article>' for i,(t,d) in enumerate(WHY))}</div>
 </div></section>
 
