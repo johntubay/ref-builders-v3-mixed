@@ -722,7 +722,6 @@ def page_project(p):
     s=head(p["title"], p["desc"], p["slug"])
     s+=header("Projects")
     s+=phero(p["h1"], p["intro"], p["img"], [("Projects","projects.html"),(p["name"],None)], cta=False)
-    scope="".join(f'<div class="rv" style="--d:{i%3}"><span class="ic">{i+1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(p["scope"]))
     def lb(g, cls, grp, sizes="(max-width: 960px) 100vw, 50vw"):
         return f'<a class="lb img {cls} wipe" href="assets/img/{g}.webp" data-lb="{grp}" aria-label="Enlarge photo: {E(ALT.get(g,""))}">{img(g, sizes=sizes)}<span class="lb__ic" aria-hidden="true">{I["up"]}</span></a>'
     gal="".join(f'<figure class="rv">{lb(g, "ar-169" if (i%6) in (0,5) else "ar-43", "gallery")}</figure>' for i,g in enumerate(p["gallery"]))
@@ -738,10 +737,6 @@ def page_project(p):
   <div class="facts rv"><div><span class="tag">Location</span><b>{E(p["city"])}</b></div><div><span class="tag">Project type</span><b>{E(p["type"])}</b></div><div><span class="tag">Role</span><b>General contractor</b></div><div><span class="tag">Delivery</span><b>Structure to finish</b></div></div>
 </div></section>
 {showcase}
-<section class="sec sec--stone" aria-labelledby="sw-h"><div class="wrap">
-  <div class="head-row"><div>{eyebrow("Scope of work")}<h2 id="sw-h" data-split>Scope of Work</h2></div></div>
-  <div class="scope" style="grid-template-columns:repeat(2,minmax(0,1fr))">{scope}</div>
-</div></section>
 <section class="sec" aria-labelledby="ca-h"><div class="wrap g2">
   <div>{eyebrow("Challenge and approach")}<h2 id="ca-h" data-split>Challenge and Approach</h2><p class="lede rv">{E(p["challenge"])}</p></div>
   <div class="img ar-43 wipe">{img(p["gallery"][1])}</div>
